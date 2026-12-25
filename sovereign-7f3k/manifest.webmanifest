@@ -1,0 +1,25 @@
+{
+  "name": "SOVEREIGN — President of the World · Sultan of Empires",
+  "short_name": "SOVEREIGN",
+  "description": "A living world-map president and empire simulator. Govern day by day — taxes, ministries, research, diplomacy and region-by-region war.",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "start_url": ".",
+  "scope": ".",
+  "background_color": "#04211e",
+  "theme_color": "#04211e",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
