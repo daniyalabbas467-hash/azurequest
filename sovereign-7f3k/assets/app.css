@@ -71,3 +71,43 @@ main:has(>section[aria-label="Choose mode"]) section[aria-label="Choose mode"]>b
 main:has(>section[aria-label="Choose mode"]) section[aria-label="Continue campaigns"]{margin-top:.35rem!important}
 main:has(>section[aria-label="Choose mode"]) section[aria-label="Continue campaigns"]>div{padding:.4rem .7rem!important}
 }
+/* v-passc-4: one slim left rail, toast below panel title, snap rows, no-wrap speed */
+.tile-off{filter:grayscale(.9);opacity:.52}
+.tile-off:active{transform:none!important}
+div[role="status"]{top:calc(env(safe-area-inset-top,0px) + 4.7rem)!important}
+body:has(.game-panel) div[role="status"]{top:calc(env(safe-area-inset-top,0px) + 7.6rem)!important;max-width:min(92vw,36rem)!important}
+.game-panel .panel-head{position:relative;z-index:2;flex:none}
+.game-panel .panel-body{scroll-snap-type:y proximity;scroll-padding-top:.6rem}
+.game-panel .tile,.game-panel .p-card,.pc-body .pc-card{scroll-snap-align:start}
+div[role="group"][aria-label="War council actions"]{scroll-snap-type:x mandatory}
+.war-card{scroll-snap-align:start}
+@media (orientation:portrait){
+ div[role="group"][aria-label="War council actions"]{flex-wrap:wrap!important;overflow:visible!important}
+ .game-panel .war-card{flex:0 0 calc(50% - .32rem)!important;height:11.5rem!important}
+ .game-panel .war-card:last-child{flex-basis:100%!important;height:8.5rem!important}
+}
+.speed-btn{white-space:nowrap!important;flex:0 0 auto!important}
+@media (orientation:portrait) and (max-width:480px){
+ body .speed-btn{width:1.48rem!important;height:2.05rem!important;font-size:.62rem!important;padding:0!important}
+ body .date-card{width:3.85rem!important}body div[role="group"][aria-label^="Game speed"]{gap:.22rem!important}body .date-card p{padding:.3rem .2rem!important;font-size:.62rem!important}
+}
+div[role="group"][aria-label^="Game speed"]{flex-wrap:nowrap!important}
+/* ONE slim left rail: game rail + War Room/Council/Inbox/Ambient merged into it */
+div:has(>button[aria-label="Missions"]){gap:.38rem!important}
+div:has(>button[aria-label="Missions"]) .rail-btn{width:2.55rem!important;height:2.55rem!important;font-size:1.02rem;position:relative}
+#pc-rail{display:none!important}
+.pc-rail-btn{color:#f6dc8a}
+.pc-rail-btn .badge{position:absolute;top:-5px;right:-5px;background:#c0392b;color:#fff;border:1.5px solid #f5eedd;border-radius:999px;min-width:17px;height:17px;font-size:10px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:900}
+/* zoom cluster: bottom-right row, not a second rail */
+.zoom-rail{top:auto!important;bottom:calc(6.1rem + env(safe-area-inset-bottom,0px))!important;transform:none!important;flex-direction:row!important}
+.zoom-rail .rail-btn{width:2.15rem!important;height:2.15rem!important}
+@media (orientation:landscape) and (max-height:560px){
+ div:has(>button[aria-label="Missions"]){top:calc(env(safe-area-inset-top,0px) + 3.1rem)!important;transform:none!important;gap:.24rem!important}
+ div:has(>button[aria-label="Missions"]) .rail-btn{width:1.92rem!important;height:1.92rem!important;font-size:.92rem}
+ div:has(>button[aria-label="Missions"]) .rail-btn svg{width:17px!important;height:17px!important}
+ .zoom-rail{bottom:calc(5.2rem + env(safe-area-inset-bottom,0px))!important}
+ .zoom-rail .rail-btn{width:1.95rem!important;height:1.95rem!important}
+ div.hidden.w-28{margin-left:2.6rem}
+ body:has(.game-panel) div[role="status"]{top:calc(env(safe-area-inset-top,0px) + 6.9rem)!important}
+ .game-panel .war-card{height:8.6rem!important}
+}
