@@ -1,4 +1,3 @@
-
 // SOVEREIGN Home Screen Edition — standalone shim.
 // The game was built for a server-backed Space; here its save actions are
 // answered on-device from localStorage, so the single file plays anywhere
@@ -34,5 +33,3 @@
     return realFetch(input,init);
   };
 })();
-
-
