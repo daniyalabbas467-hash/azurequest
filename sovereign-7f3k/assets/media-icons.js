@@ -1,3 +1,4 @@
+
 // SOVEREIGN home-screen icons — base64 data URIs (all-text deploy for GitHub).
 // Injects the apple-touch-icon and favicon links into the document head.
 window.__SOVEREIGN_MEDIA__=window.__SOVEREIGN_MEDIA__||{};
@@ -27,3 +28,4 @@ window.__SOVEREIGN_MEDIA__["icon-192"]=
   if(m["apple-touch-icon"]){ addLink("apple-touch-icon",m["apple-touch-icon"],"180x180"); }
   if(m["icon-192"]){ addLink("icon",m["icon-192"],"192x192"); }
 })();
+
