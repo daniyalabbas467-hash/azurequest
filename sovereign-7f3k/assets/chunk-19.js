@@ -684,7 +684,7 @@
     /* diplomacy rows: painted portrait per ruler */
     var pack = currentPack(); if (!pack || pack.mode !== "empire") return;
     panel.querySelectorAll("button.p-card").forEach(function (row) {
-      if (row.querySelector(".sv6-portrait")) return;
+      if (row.querySelector("img, svg")) return; /* one avatar per row — bundle portrait wins */
       var text = row.textContent || "";
       var c = pack.countries.find(function (x) { return x.ruler && text.indexOf(x.ruler) >= 0; });
       if (!c) return;
@@ -738,17 +738,20 @@
       "rgba(240,160,70,.09)","rgba(225,130,60,.10)","rgba(200,150,110,.08)","rgba(170,200,245,.09)"];
     d.fillStyle = tints[month] || tints[0]; d.fillRect(0, 0, W, H);
     var t = Date.now() / 1000;
-    /* drifting clouds + soft shadows */
-    for (var i = 0; i < 7; i++) {
-      var cx = ((i * 263 + t * (7 + i * 1.7)) % (W + 320)) - 160;
-      var cy = 60 + (i * 97) % Math.max(120, H - 220);
-      var rw = 90 + (i % 3) * 46;
-      d.fillStyle = "rgba(30,60,80,0.10)";
-      d.beginPath(); d.ellipse(cx + 16, cy + 26, rw, rw * 0.30, 0, 0, 7); d.fill();
-      d.fillStyle = "rgba(255,255,255,0.20)";
-      d.beginPath(); d.ellipse(cx, cy, rw, rw * 0.32, 0, 0, 7); d.fill();
-      d.beginPath(); d.ellipse(cx - rw * 0.4, cy + 6, rw * 0.55, rw * 0.24, 0, 0, 7); d.fill();
-      d.beginPath(); d.ellipse(cx + rw * 0.42, cy + 5, rw * 0.6, rw * 0.26, 0, 0, 7); d.fill();
+    /* wispy cirrus streaks — soft, subtle, never white oval blobs */
+    for (var i = 0; i < 6; i++) {
+      var cx = ((i * 263 + t * (5 + i * 1.3)) % (W + 420)) - 210;
+      var cy = 56 + (i * 97) % Math.max(120, H - 230);
+      var rw = 120 + (i % 3) * 55;
+      for (var s3 = 0; s3 < 4; s3++) {
+        var sx = cx + (s3 - 1.5) * rw * 0.34, sy = cy + Math.sin(i * 2 + s3) * 7;
+        var gr = d.createRadialGradient(sx, sy, 1, sx, sy, rw * 0.42);
+        gr.addColorStop(0, "rgba(255,255,255,0.10)");
+        gr.addColorStop(0.6, "rgba(255,255,255,0.045)");
+        gr.addColorStop(1, "rgba(255,255,255,0)");
+        d.fillStyle = gr;
+        d.beginPath(); d.ellipse(sx, sy, rw * 0.42, rw * 0.075, -0.06, 0, 7); d.fill();
+      }
     }
     /* regional weather cells (deterministic per fortnight) */
     var cellSeed = Math.floor(day / 14);
