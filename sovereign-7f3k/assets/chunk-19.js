@@ -1,5 +1,5 @@
 
-/* SOVEREIGN v-passc-6 — 180 nations, African realms, split provinces,
+/* SOVEREIGN v-passc-7 — 180 nations, African realms, split provinces,
    minimap + realm search, advisor onboarding, elections & succession,
    panel portraits. No animation loops: slow timers, throttled observer,
    minimap redraws only while on screen. */
@@ -989,7 +989,7 @@
   }, 500);
 
   window.__SOVEREIGN_PASSC6__ = {
-    stamp: "v-passc-6",
+    stamp: "v-passc-7",
     nations: packs.modern ? packs.modern.countries.length : 0,
     realms1453: packs.e1453 ? packs.e1453.countries.length : 0,
     realms1520: packs.e1520 ? packs.e1520.countries.length : 0,

@@ -683,5 +683,5 @@
   new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
   document.addEventListener("click", function () { setTimeout(schedule, 90); }, true);
   schedule();
-  window.__SOVEREIGN_PASSC5__ = { stamp: "v-passc-6", openLedger: openLedger, music: setMusic };
+  window.__SOVEREIGN_PASSC5__ = { stamp: "v-passc-7", openLedger: openLedger, music: setMusic };
 })();

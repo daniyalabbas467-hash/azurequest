@@ -5,7 +5,7 @@
 // reads the campaign save (era, treasury, army, relations) for context.
 (function () {
   "use strict";
-  var STAMP = "v-passc-6";
+  var STAMP = "v-passc-7";
   var MEDIA = window.__SOVEREIGN_MEDIA__ || {};
   var PC_KEY = "sovereign-passc-v1";
   function loadPC() {
