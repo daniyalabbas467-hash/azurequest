@@ -518,7 +518,7 @@
           return '<button type="button" class="sv11-tab' + (x[0] === currentTab ? " on" : "") +
             '" data-tab="' + x[0] + '">' + x[1] + "</button>";
         }).join("") + '</div><div id="sv11-body"></div>' +
-      '<p class="sv11-note">Build v-passc-16 · 1206 Mongol · 1526 Babur · 1800 Britain &amp; Napoleon · exploration fleets · industrial revolution · trench fronts · coalitions · difficulty · save code</p></div>';
+      '<p class="sv11-note">Build v-passc-17 · 1206 Mongol · 1526 Babur · 1800 Britain &amp; Napoleon · exploration fleets · industrial revolution · trench fronts · coalitions · difficulty · save code</p></div>';
     document.body.appendChild(modal);
     modal.addEventListener("click", function (e) {
       if (e.target === modal || e.target.hasAttribute("data-close")) closePanel();
@@ -946,7 +946,7 @@
       if (px < 30 || px > W - 10 || py < 50 || py > H - 70) return;
       d.font = "14px serif"; d.textAlign = "center"; d.textBaseline = "middle";
       d.fillText("⚓", px, py);
-      if (cam.z > 5) label(o.name, px, py + 15);
+      if (cam.z > 9) label(o.name, px, py + 15);
     });
     /* railways: lines from capital to held region capitals (sampled) */
     if (s.industry && s.industry.railways > 0 && cap[1]) {

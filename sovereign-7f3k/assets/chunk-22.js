@@ -652,7 +652,7 @@
           return '<button type="button" class="sv10-tab' + (x[0] === currentTab ? " on" : "") +
             '" data-tab="' + x[0] + '">' + x[1] + "</button>";
         }).join("") + '</div><div id="sv10-body"></div>' +
-      '<p class="sv10-note">Build v-passc-16 · faith spread · assimilation · marriages &amp; claims · vassals · scenario editor · ambience</p></div>';
+      '<p class="sv10-note">Build v-passc-17 · faith spread · assimilation · marriages &amp; claims · vassals · scenario editor · ambience</p></div>';
     document.body.appendChild(modal);
     modal.addEventListener("click", function (e) {
       if (e.target === modal || e.target.hasAttribute("data-close")) closePanel();
@@ -1297,7 +1297,7 @@
       d.fillStyle = faithColor(faith); d.globalAlpha = 0.34 + share / 220; d.fill();
       d.globalAlpha = 0.95; d.lineWidth = 1.4; d.strokeStyle = "rgba(255,248,226,0.9)"; d.stroke();
       d.globalAlpha = 1;
-      if (cam.z > 7.5) {
+      if (cam.z > 10.5) {
         d.font = "900 9.5px Georgia,serif"; d.textAlign = "center"; d.textBaseline = "middle";
         d.lineWidth = 3; d.strokeStyle = "rgba(255,248,226,0.88)"; d.lineJoin = "round";
         var label = faith + " " + Math.round(share) + "%";
@@ -1305,16 +1305,7 @@
         d.fillStyle = "rgba(58,42,10,0.97)"; d.fillText(label, px, py + rad + 8);
       }
     });
-    /* legend */
-    d.font = "900 11px Georgia,serif"; d.textAlign = "left"; d.textBaseline = "middle";
-    var legend = "🕊 Faith / ideology map — disc = majority share";
-    var lw = d.measureText(legend).width + 22;
-    d.fillStyle = "rgba(6,42,38,0.92)";
-    d.beginPath();
-    if (d.roundRect) d.roundRect(10, H - 118, lw, 26, 13); else d.rect(10, H - 118, lw, 26);
-    d.fill();
-    d.strokeStyle = "#c9a227"; d.lineWidth = 1.4; d.stroke();
-    d.fillStyle = "#f6dc8a"; d.fillText(legend, 21, H - 104);
+    /* legend removed in v17: screen-fixed art cannot ride the one-camera transform */
   }
 
   /* ============ watcher: assimilation, heirs, vassals, goal ============ */

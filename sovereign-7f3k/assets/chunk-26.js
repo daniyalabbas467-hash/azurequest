@@ -302,7 +302,7 @@
     }
 
     /* ---- 2. ocean currents + wave chevrons ---- */
-    if (z > 1.7) {
+    if (z > 2.6) {
       CURRENTS.forEach(function (cu, ci) {
         if (terra && cu[2][0][0] < -30) return;
         d.strokeStyle = cu[1] ? "rgba(232,110,64,0.42)" : "rgba(52,120,190,0.45)";
@@ -325,7 +325,7 @@
           d.lineTo(mx + Math.cos(ang - 2.5) * ah * 0.72, my + Math.sin(ang - 2.5) * ah * 0.72);
           d.closePath(); d.fill();
         }
-        if (z > 5) {
+        if (z > 15) {
           var mid = cu[2][Math.floor(cu[2].length / 2)];
           var lx = X(mid[0]), ly = Y(mid[1]) - 12;
           if (on(lx, ly)) {
@@ -567,7 +567,7 @@
           var t = ((Date.now() / 26000) + li * 0.23 + sh * 0.5) % 1;
           var pos = pointAlong(lane[1], t);
           var x = X(pos[0]), y = Y(pos[1]);
-          if (on(x, y, 20)) drawShip(x, y, pos[2], clamp(z * 0.72, 5, 13));
+          if (on(x, y, 20)) drawShip(x, y, pos[2], clamp(z * 0.55, 4, 9));
         }
       });
       ROADS14.forEach(function (road, ri) {
@@ -581,7 +581,7 @@
           for (var cm = 0; cm < 3; cm++) {
             var pos = pointAlong(road[1], clamp(t - cm * 0.012, 0, 1));
             var x = X(pos[0]), y = Y(pos[1]);
-            if (on(x, y, 20)) drawCamel(x, y, pos[2], clamp(z * 0.62, 4.5, 11), Date.now() / 260 + cm);
+            if (on(x, y, 20)) drawCamel(x, y, pos[2], clamp(z * 0.5, 3.5, 8), Date.now() / 260 + cm);
           }
         }
       });
@@ -669,7 +669,7 @@
     try { balance(); } catch (e) {}
     try { draw(); } catch (e) {}
     try { fixImportBox(); } catch (e) {}
-  }, 520);
+  }, 280);
   try { balance(); draw(); } catch (e) {}
 
   window.__SOVEREIGN_PASSC14__ = {

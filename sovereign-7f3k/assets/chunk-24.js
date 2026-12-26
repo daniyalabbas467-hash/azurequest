@@ -664,7 +664,7 @@
           return '<button type="button" class="sv12-tab' + (x[0] === currentTab ? " on" : "") +
             '" data-tab="' + x[0] + '">' + x[1] + "</button>";
         }).join("") + '</div><div id="sv12-body"></div>' +
-      '<p class="sv12-note">Build v-passc-16 · 1939 WWII · 1947 Cold War &amp; Partition · victory paths · rankings · profile · daily missions · leaner bundle</p></div>';
+      '<p class="sv12-note">Build v-passc-17 · 1939 WWII · 1947 Cold War &amp; Partition · victory paths · rankings · profile · daily missions · leaner bundle</p></div>';
     document.body.appendChild(modal);
     modal.addEventListener("click", function (e) {
       if (e.target === modal || e.target.hasAttribute("data-close")) closePanel();
@@ -852,7 +852,7 @@
     });
     /* capitals of the leading realms, tiered by zoom */
     var ranks = rankings(g);
-    var show = cam.z < 3 ? 6 : cam.z < 6 ? 12 : 22;
+    var show = cam.z < 3 ? 5 : cam.z < 6 ? 8 : cam.z < 10 ? 12 : 16;
     ranks.slice(0, show).forEach(function (r) {
       var cap = capital(g.packId, r.c.id);
       if (!cap[1] && !cap[2]) return;
@@ -862,7 +862,7 @@
       d.beginPath(); d.arc(px, py, mine ? 4.5 : 3, 0, Math.PI * 2);
       d.fillStyle = mine ? "#f6dc8a" : "rgba(255,248,226,0.95)"; d.fill();
       d.lineWidth = 1.6; d.strokeStyle = mine ? "#8a5a12" : "rgba(58,42,10,0.85)"; d.stroke();
-      if (cam.z > 3.2 || mine)
+      if ((cam.z > 4.2 && cam.z < 9) || mine)
         label((mine ? "★ " : "") + cap[0], px, py - 11, mine ? 11 : 10,
           mine ? "rgba(90,58,6,0.98)" : "rgba(58,42,10,0.92)");
     });
@@ -885,16 +885,7 @@
       d.closePath(); d.fill();
       label("⚔ " + ec.name + " " + Math.round(w.progress || 0) + "%", mx, my - 8, 10, "rgba(124,36,26,0.97)");
     });
-    /* compass, bottom-left above the safe area */
-    var cx = 34, cy = H - 118;
-    d.beginPath(); d.arc(cx, cy, 17, 0, Math.PI * 2);
-    d.fillStyle = "rgba(246,231,195,0.82)"; d.fill();
-    d.lineWidth = 1.4; d.strokeStyle = "rgba(138,90,18,0.9)"; d.stroke();
-    d.fillStyle = "#b03a2e";
-    d.beginPath(); d.moveTo(cx, cy - 14); d.lineTo(cx - 4.5, cy); d.lineTo(cx + 4.5, cy); d.closePath(); d.fill();
-    d.fillStyle = "rgba(58,42,10,0.8)";
-    d.beginPath(); d.moveTo(cx, cy + 14); d.lineTo(cx - 4.5, cy); d.lineTo(cx + 4.5, cy); d.closePath(); d.fill();
-    label("N", cx, cy - 24, 10, "rgba(58,42,10,0.95)");
+    /* compass removed in v17: screen-fixed art cannot ride the one-camera transform */
   }
 
   /* ============ mount ============ */
@@ -923,7 +914,7 @@
     if (document.hidden) return;
     try { mountButton(); } catch (e) {}
     try { drawMap(); } catch (e) {}
-  }, 700);
+  }, 350);
 
   window.__SOVEREIGN_PASSC12__ = {
     stamp: "v-passc-12",

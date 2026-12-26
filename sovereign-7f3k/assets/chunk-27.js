@@ -677,7 +677,7 @@
     }
 
     /* ---- 4. rail lines + trains + smoke (era-gated) ---- */
-    if (!low && year >= 1830 && z > 2.9) {
+    if (!low && year >= 1830 && z > 4.5) {
       RAIL15.forEach(function (line, li) {
         if (year < line[1]) return;
         var pts = line[2];
@@ -731,7 +731,7 @@
     }
 
     /* ---- 5. volcanoes: cones, plumes, dated eruptions ---- */
-    if (!low && z > 3.1) {
+      if (!low && z > 5) {
       VOLCANOES.forEach(function (v, vi) {
         if (hidden(v[1], v[2])) return;
         var x = X(v[1]), y = Y(v[2]);
@@ -782,7 +782,7 @@
     }
 
     /* ---- 6. harbour wakes: ships leaving port ---- */
-    if (!low && z > 4.1) {
+      if (!low && z > 6.5) {
       HARBOURS.forEach(function (hb, hi) {
         if (year < hb[4] || hidden(hb[1], hb[2])) return;
         var hx = X(hb[1]), hy = Y(hb[2]);
@@ -903,7 +903,7 @@
             d.beginPath(); d.ellipse(p[0], p[1] - s * 0.3, s * 0.72, s * 0.42, 0, Math.PI, 0); d.fill();
           }
         }
-        if (z > 4.6) {
+        if (z > 9) {
           var mid = qPoint(0.5);
           text(strained ? "supply strained" : "supply line", mid[0], mid[1] - 13, 10,
                strained ? "rgba(150,36,24,0.97)" : "rgba(122,78,14,0.97)", true);
@@ -912,10 +912,10 @@
     }
 
     /* ---- 9. straits labels, rotated along the narrows ---- */
-    if (z > 2.7) {
+    if (z > 4) {
       STRAITS.forEach(function (st) {
         if (year < st[5] || year > st[6] || hidden(st[1], st[2])) return;
-        if (st[4] === 2 && z < 4.4) return;
+        if (st[4] === 2 && z < 12) return;
         if (st[4] === 1 && z < 2.7) return;
         var x = X(st[1]), y = Y(st[2]);
         if (!on(x, y)) return;
@@ -938,7 +938,7 @@
       });
     }
     /* river + volcano names after straits (collision order) */
-    if (!low && z > 5.2) {
+    if (!low && z > 12) {
       RIVERS15.forEach(function (rv) {
         if (rv[1] < 6000) return;
         var mid = rv[3][Math.floor(rv[3].length / 2)];
@@ -947,7 +947,7 @@
         if (on(x, y)) text(rv[0], x, y, 10, "rgba(18,84,120,0.95)", true);
       });
     }
-    if (!low && z > 5.6) {
+    if (!low && z > 14) {
       VOLCANOES.forEach(function (v) {
         if (hidden(v[1], v[2])) return;
         var x = X(v[1]), y = Y(v[2]) - clamp(z * 1.5, 14, 26);
@@ -962,7 +962,7 @@
   setInterval(function () {
     if (document.hidden) return;
     try { draw(); } catch (e) {}
-  }, 550);
+  }, 300);
   try { draw(); } catch (e) {}
 
   window.__SOVEREIGN_PASSC15__ = {

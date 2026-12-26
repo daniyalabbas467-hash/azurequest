@@ -159,7 +159,7 @@
   var GRASS = [
     ["Pontic steppe", 33, 48.2, 10, 2.6], ["Kazakh steppe", 62, 49.5, 17, 3.4],
     ["Mongolian steppe", 106, 47, 11, 3], ["Great Plains", -102, 43.5, 12, 5],
-    ["Pampas", -63, -35, 6.5, 4], ["Savanna", 24, -9, 11, 5],
+    ["Pampas", -63, -35, 6.5, 4], ["Savanna", 21, -9, 7.5, 4.2],
     ["Australian grassland", 144, -24.5, 9, 4], ["Anatolian steppe", 33, 39.2, 6.5, 2]
   ];
 
@@ -403,7 +403,7 @@
 
     if (!low) {
       /* ---- 1. fault lines (under everything) ---- */
-      if (z > 2.5) {
+      if (z > 5) {
         FAULTS.forEach(function (fl) {
           var pts = fl[1];
           if (hidden(pts[0][0], pts[0][1])) return;
@@ -413,7 +413,7 @@
           d.beginPath();
           pts.forEach(function (p, pi) { var x = X(p[0]), y = Y(p[1]); if (pi === 0) d.moveTo(x, y); else d.lineTo(x, y); });
           d.stroke(); d.setLineDash([]);
-          if (z > 4.2) { /* teeth on the hanging wall */
+          if (z > 8) { /* teeth on the hanging wall */
             d.strokeStyle = "rgba(150,52,36,0.6)"; d.lineWidth = 1.5;
             var teeth = Math.round(16 * capMul) + 4;
             for (var q = 0; q < teeth; q++) {
@@ -427,7 +427,7 @@
               d.lineTo(x + Math.cos(ang) * tl, y + Math.sin(ang) * tl); d.stroke();
             }
           }
-          if (z > 5.1) {
+          if (z > 16) {
             var lx = X(fl[2]), ly = Y(fl[3]);
             if (on(lx, ly)) {
               var ang2 = -fl[4] * Math.PI / 180;
@@ -440,7 +440,7 @@
       }
 
       /* ---- 2. steppe grass waves: travelling wind-gust bands ---- */
-      if (z > 3.1 && tier < 2) {
+      if (z > 6.5 && tier < 2) {
         GRASS.forEach(function (gf, gi) {
           if (hidden(gf[1], gf[2])) return;
           var cx = X(gf[1]), cy = Y(gf[2]);
@@ -449,7 +449,7 @@
           var winter = south ? winterS : winterN;
           var summer = south ? winterN : (doy > 150 && doy < 250);
           var baseCol = winter ? "196,206,190" : summer ? "206,178,92" : "128,186,96";
-          var n = Math.round((z > 5.5 ? 150 : 95) * capMul);
+          var n = Math.round((z > 9 ? 90 : 60) * capMul);
           var gust = Date.now() / 2600;
           for (var i = 0; i < n; i++) {
             var h = hashN("grass" + gi + ":" + i);
@@ -459,8 +459,8 @@
             var x = X(lon), y = Y(lat);
             if (!on(x, y, 8)) continue;
             var wave = 0.5 + 0.5 * Math.sin(lon * 0.85 - gust * 6.28 + lat * 0.4);
-            var lean = 1.5 + wave * clamp(z * 0.9, 3, 9);
-            var gh = clamp(z * 0.85, 4, 11) * (0.7 + wave * 0.55);
+            var lean = 1 + wave * clamp(z * 0.55, 2, 5.5);
+            var gh = clamp(z * 0.5, 3, 7) * (0.7 + wave * 0.55);
             d.strokeStyle = "rgba(" + baseCol + "," + (0.28 + wave * 0.5).toFixed(2) + ")";
             d.lineWidth = clamp(z * 0.24, 1.1, 2.2);
             d.beginPath(); d.moveTo(x, y);
@@ -472,7 +472,7 @@
               d.stroke();
             }
           }
-          if (z > 5.6) plainText(gf[0], cx, cy + gf[4] * z * 0.55, 9.5, "rgba(96,110,44,0.95)", true);
+          if (z > 13) plainText(gf[0], cx, cy + gf[4] * z * 0.55, 9.5, "rgba(96,110,44,0.95)", true);
         });
       }
 
@@ -517,7 +517,7 @@
       }
 
       /* ---- 4. monsoon wind arrows ---- */
-      if (z > 2.4) {
+      if (z > 5) {
         MONSOONS.forEach(function (m, mi) {
           if (!monsoonActive(m, doy) || hidden(m[1], m[2])) return;
           var cx = X(m[1]), cy = Y(m[2]);
@@ -557,12 +557,12 @@
               d.closePath(); d.fill();
             }
           }
-          if (z > 3.3) plainText(m[0], cx, cy - m[4] * z * 0.72, 10.5, "rgba(14,80,128,0.97)", true);
+          if (z > 15) plainText(m[0], cx, cy - m[4] * z * 0.72, 10.5, "rgba(14,80,128,0.97)", true);
         });
       }
 
       /* ---- 5. winter ice roads ---- */
-      if (winterN && z > 2.8) {
+      if (winterN && z > 9) {
         ICE_ROADS.forEach(function (road, ri2) {
           if (year < road[2] || year > road[3]) return;
           var pts = road[1];
@@ -591,7 +591,7 @@
             d.fillStyle = "rgba(255,250,238,0.95)";
             d.beginPath(); d.ellipse(x, y - s * 0.34, s * 0.66, s * 0.4, 0, Math.PI, 0); d.fill();
           }
-          if (z > 4.9) {
+          if (z > 15) {
             var mid = pointAlong(pts, 0.5);
             var lx = X(mid[0]), ly = Y(mid[1]) - 14;
             if (on(lx, ly)) plainText("❄ " + road[0], lx, ly, 9.5, "rgba(24,92,140,0.97)", true);
@@ -600,12 +600,12 @@
       }
 
       /* ---- 6. desert oases ---- */
-      if (z > 4.3) {
+      if (z > 12) {
         OASES.forEach(function (oa, oi) {
           if (year < oa[3] || hidden(oa[1], oa[2])) return;
           var x = X(oa[1]), y = Y(oa[2]);
           if (!on(x, y, 26)) return;
-          var s = clamp(z * 0.95, 6.5, 15);
+          var s = clamp(z * 0.7, 5, 11);
           d.fillStyle = "rgba(84,190,205,0.9)"; /* pool */
           d.beginPath(); d.ellipse(x, y + s * 0.28, s * 0.85, s * 0.34, 0, 0, 7); d.fill();
           d.strokeStyle = "rgba(255,255,255,0.75)"; d.lineWidth = 1.3;
@@ -639,17 +639,17 @@
             d.beginPath(); d.moveTo(tx - s * 0.42, ty); d.lineTo(tx, ty - s * 0.5);
             d.lineTo(tx + s * 0.42, ty); d.closePath(); d.fill(); d.stroke();
           });
-          if (z > 6.1) leaderLabel(oa[0] + " oasis", x, y, 9.5, "rgba(20,110,84,0.97)", true);
+          if (z > 16) leaderLabel(oa[0] + " oasis", x, y, 9.5, "rgba(20,110,84,0.97)", true);
         });
       }
 
       /* ---- 7. river ports with barges ---- */
-      if (z > 4.6) {
+      if (z > 12) {
         RIVER_PORTS.forEach(function (rp, rpi) {
           if (year < rp[3] || hidden(rp[1], rp[2])) return;
           var x = X(rp[1]), y = Y(rp[2]);
           if (!on(x, y, 30)) return;
-          var s = clamp(z * 0.85, 5.5, 13);
+          var s = clamp(z * 0.65, 4.5, 10);
           var bob = Math.sin(Date.now() / 1500 + rpi * 1.3) * s * 0.06;
           /* quay */
           d.strokeStyle = "rgba(110,84,50,0.9)"; d.lineWidth = Math.max(1.8, s * 0.2);
@@ -686,17 +686,17 @@
           d.fillStyle = "#a0522d";
           d.beginPath(); d.moveTo(x - s * 1.78, y - s * 0.15); d.lineTo(x - s * 1.34, y - s * 0.52);
           d.lineTo(x - s * 0.9, y - s * 0.15); d.closePath(); d.fill();
-          if (z > 6.3) leaderLabel(rp[0] + " river port", x, y, 9.5, "rgba(20,84,120,0.97)", true);
+          if (z > 16) leaderLabel(rp[0] + " river port", x, y, 9.5, "rgba(20,84,120,0.97)", true);
         });
       }
 
       /* ---- 8. port cranes ---- */
-      if (z > 5.4) {
+      if (z > 13) {
         CRANES.forEach(function (cr, cri) {
           if (year < cr[4] || hidden(cr[1], cr[2])) return;
           var x = X(cr[1]), y = Y(cr[2]);
           if (!on(x, y, 34)) return;
-          var s = clamp(z * 1.05, 7, 17);
+          var s = clamp(z * 0.75, 5.5, 12);
           d.save(); d.translate(x, y); d.rotate(cr[3] * Math.PI / 180 * 0.35);
           /* quay + container stacks / crates */
           d.strokeStyle = "rgba(96,78,54,0.9)"; d.lineWidth = Math.max(2, s * 0.18);
@@ -750,7 +750,7 @@
       }
 
       /* ---- 9. canal locks ---- */
-      if (z > 4.9) {
+      if (z > 13) {
         LOCKS.forEach(function (lk, lki) {
           if (year < lk[3] || hidden(lk[1], lk[2])) return;
           var x = X(lk[1]), y = Y(lk[2]);
@@ -804,13 +804,13 @@
             }
           }
           d.restore();
-          if (z > 6.2) leaderLabel(lk[0] + (lk[4] > 0 ? " · " + lk[4] + " locks" : ""), x, y, 9.5, "rgba(20,84,120,0.97)", true);
+          if (z > 17) leaderLabel(lk[0] + (lk[4] > 0 ? " · " + lk[4] + " locks" : ""), x, y, 9.5, "rgba(20,84,120,0.97)", true);
         });
       }
     }
 
     /* ---- 10. province capital dots + leader labels (gameplay: low too) ---- */
-    if (pack && z > 4.4) {
+    if (pack && z > 8) {
       var st = buildSeats(pack, 60);
       var owners = (g && g.owners) || {};
       var warIds = {};
@@ -852,14 +852,14 @@
           d.beginPath(); d.arc(v.x, v.y, r * 0.38, 0, 7); d.fill();
         }
       });
-      if (z > 6.5) {
+      if (z > 14) {
         visible.sort(function (a, b) {
           var da = Math.hypot(a.x - W / 2, a.y - H / 2), db = Math.hypot(b.x - W / 2, b.y - H / 2);
           var pa = g && a.owner === g.countryId ? -400 : 0;
           var pb = g && b.owner === g.countryId ? -400 : 0;
           return (da + pa) - (db + pb);
         });
-        var labelCap = tier === 0 ? 16 : tier === 1 ? 10 : 6;
+        var labelCap = tier === 0 ? 10 : tier === 1 ? 7 : 4;
         var labelled = 0;
         for (var vi = 0; vi < visible.length && labelled < labelCap; vi++) {
           var v2 = visible[vi];
@@ -878,7 +878,7 @@
   setInterval(function () {
     if (document.hidden) return;
     try { draw(); } catch (e) {}
-  }, 550);
+  }, 300);
   try { draw(); } catch (e) {}
 
   /* ---- Loop 16 report: 10 wrong / 10 better, readable in-game ---- */
@@ -913,7 +913,7 @@
     if (document.getElementById("sv16-report-btn")) return;
     var spans = document.querySelectorAll("span");
     for (var i = 0; i < spans.length; i++) {
-      if (spans[i].textContent.indexOf("Build v-passc-16") >= 0) {
+      if (spans[i].textContent.indexOf("Build v-passc-17") >= 0) {
         var btn = document.createElement("button");
         btn.id = "sv16-report-btn";
         btn.type = "button";

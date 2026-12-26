@@ -273,7 +273,7 @@
             d.lineTo(x + pw * 0.34, y - ph * 0.24); d.lineTo(x, y - ph * 0.14); d.closePath(); d.fill();
           }
         }
-        if (z > 4.0) {
+        if (z > 5.5 && z < 8.5) { /* base map owns range names at close zoom */
           var lx = X(rg[2]), ly = Y(rg[3]);
           if (on(lx, ly) && !placed.some(function (p) { return Math.abs(p[0] - lx) < 92 && Math.abs(p[1] - ly) < 20; })) {
             placed.push([lx, ly]);
@@ -287,8 +287,8 @@
       });
     }
 
-    /* river names + delta fans */
-    if (z > 4.2) {
+    /* river names + delta fans: v15/v13 own these; no duplicates */
+    if (z > 99) {
       d.textAlign = "center"; d.textBaseline = "middle";
       RIVERS.forEach(function (rv) {
         if (terra && (rv[3] < -28 || (rv[3] > 110 && rv[4] < -8))) return;
@@ -310,7 +310,7 @@
     }
 
     /* harbour rings */
-    if (z > 4.4) {
+    if (z > 7.5) {
       var pulse = 0.5 + 0.5 * Math.sin(Date.now() / 1400);
       PORTS.forEach(function (p) {
         if (terra && (p[0] < -28 || (p[0] > 110 && p[1] < -8))) return;
@@ -486,7 +486,7 @@
       "<b>" + (empire ? "Call the volunteers" : "Recruitment drive") + "</b><small>Army +" +
       Math.max(3, Math.round(g.army * 0.06)) + ", −2 " + (empire ? "legitimacy" : "approval") +
       (musterReady ? "" : " · again in " + (30 - (g.day - sv8.musterDay)) + "d") + "</small></div>" +
-      '<p class="sv8-note">Build v-passc-16 · 1206 · 1526 · 1800 · coalitions · save code · 1x = 8s/day</p>' +
+      '<p class="sv8-note">Build v-passc-17 · 1206 · 1526 · 1800 · coalitions · save code · 1x = 8s/day</p>' +
       "</div>";
     modal.addEventListener("click", function (e) {
       if (e.target === modal || e.target.hasAttribute("data-close")) { closeAdvisor(); return; }
@@ -1040,7 +1040,7 @@
           return '<button type="button" class="sv9-tab' + (x[0] === currentTab ? " on" : "") +
             '" data-tab="' + x[0] + '">' + x[1] + "</button>";
         }).join("") + '</div><div id="sv9-body"></div>' +
-      '<p class="sv9-note">Build v-passc-16 · 1206 Mongol · 1526 Babur · 1800 Britain &amp; Napoleon</p></div>';
+      '<p class="sv9-note">Build v-passc-17 · 1206 Mongol · 1526 Babur · 1800 Britain &amp; Napoleon</p></div>';
     document.body.appendChild(modal);
     modal.addEventListener("click", function (e) {
       if (e.target === modal || e.target.hasAttribute("data-close")) closePanel();
@@ -1903,7 +1903,7 @@
             d.lineTo(x + pw * 0.34, y - ph * 0.24); d.lineTo(x, y - ph * 0.14); d.closePath(); d.fill();
           }
         }
-        if (z > 4.6) label(rg[0], pts[1][0], pts[1][1] - 1.1,
+        if (z > 99) label(rg[0], pts[1][0], pts[1][1] - 1.1, /* v13 owns extra range names */
           "italic 800 " + Math.round(clamp(8 + z * 0.55, 10, 13)) + "px Georgia,serif",
           "rgba(90,64,36,0.95)");
       });
@@ -1930,7 +1930,7 @@
           d.fillStyle = "rgba(90,64,36,0.8)";
           d.fillRect(x - 0.8, y + th * 0.3, 1.6, th * 0.28);
         }
-        if (z > 5.2) label(fo[0], fo[1], fo[2] - fo[3] * 0.75,
+        if (z > 16) label(fo[0], fo[1], fo[2] - fo[3] * 0.75,
           "italic 700 10.5px Georgia,serif", "rgba(24,74,42,0.95)");
       });
     }
@@ -1940,15 +1940,15 @@
       label(x[0], x[1], x[2], "italic 800 " + Math.round(clamp(9 + z * 0.7, 11, 15)) + "px Georgia,serif",
         "rgba(146,102,44,0.92)");
     });
-    if (z > 3.6) LAKES.forEach(function (x) {
+    if (z > 8) LAKES.forEach(function (x) {
       label(x[0], x[1], x[2], "italic 700 10.5px Georgia,serif", "rgba(18,84,120,0.95)");
     });
-    if (z > 5.0) STRAITS.forEach(function (x) {
+    if (z > 99) STRAITS.forEach /* v15 owns strait labels; no duplicates */(function (x) {
       label(x[0], x[1], x[2] - 0.7, "italic 700 10px Georgia,serif", "rgba(13,90,116,0.95)");
     });
 
     /* volcanoes */
-    if (z > 3.8) VOLCANOES.forEach(function (v) {
+    if (z > 6.5) VOLCANOES.forEach(function (v) {
       if (unknown(v[1], v[2])) return;
       var x = X(v[1]), y = Y(v[2]);
       if (!on(x, y)) return;
@@ -1960,7 +1960,7 @@
       d.strokeStyle = "rgba(120,120,120,0.55)"; d.lineWidth = 1.6; d.lineCap = "round";
       d.beginPath(); d.moveTo(x, y - 8);
       d.quadraticCurveTo(x + 3, y - 14, x + 1, y - 19); d.stroke();
-      if (z > 5.4) label(v[0], v[1], v[2] - 1.15, "italic 700 10px Georgia,serif", "rgba(120,60,40,0.95)");
+      if (z > 99) label(v[0], v[1], v[2] - 1.15, /* v15 owns volcano labels */ "italic 700 10px Georgia,serif", "rgba(120,60,40,0.95)");
     });
 
     /* sea lanes */

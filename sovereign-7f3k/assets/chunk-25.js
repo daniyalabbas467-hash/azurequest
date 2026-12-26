@@ -202,7 +202,7 @@
           d.quadraticCurveTo(x + k * spread * 0.16, y + spread * 0.1, x + k * spread * 0.3, y + spread * 0.5);
           d.stroke();
         }
-        if (z > 6.5) text(dl[0] + " delta", x, y + spread * 0.72, 10, "rgba(24,92,72,0.95)", true);
+        if (z > 22) text(dl[0] + " delta", x, y + spread * 0.72, 10, "rgba(24,92,72,0.95)", true);
       });
     }
 
@@ -236,7 +236,7 @@
             }
           }
         }
-        if (z > 3.8) {
+        if (z > 6.2 && z < 11) {
           var lx = X(rg[2]), ly = Y(rg[3]);
           if (on(lx, ly)) text(rg[0], lx, ly, Math.round(clamp(9 + z * 0.5, 10, 13)), "rgba(88,62,34,0.96)", true);
         }
@@ -277,7 +277,7 @@
     }
 
     /* ---- 6. ports: anchor + crane at close zoom ---- */
-    if (z > 4.2) {
+    if (z > 7.5) {
       PORTS13.forEach(function (p, pi) {
         if (terra && (p[0] < -28 || (p[0] > 110 && p[1] < -8))) return;
         var x = X(p[0]), y = Y(p[1]);
@@ -289,7 +289,7 @@
         d.moveTo(x - s * 0.45, y - s * 0.05); d.lineTo(x + s * 0.45, y - s * 0.05);
         d.moveTo(x - s * 0.6, y + s * 0.25); d.quadraticCurveTo(x, y + s * 0.95, x + s * 0.6, y + s * 0.25);
         d.stroke();
-        if (z > 7 && pi % 3 === 0) { /* crane silhouette */
+        if (z > 11 && pi % 3 === 0) { /* crane silhouette */
           d.strokeStyle = "rgba(90,64,36,0.85)"; d.lineWidth = 2;
           d.beginPath(); d.moveTo(x + s, y + s * 0.7); d.lineTo(x + s, y - s * 1.1);
           d.lineTo(x + s * 2.1, y - s * 1.1); d.lineTo(x + s * 2.1, y - s * 0.4); d.stroke();
@@ -298,7 +298,7 @@
     }
 
     /* ---- 7. city growth tiers + skyline, pins scale with zoom ---- */
-    var showN = z < 3 ? 8 : z < 5 ? 16 : z < 8 ? 26 : 40;
+    var showN = z < 3 ? 6 : z < 5 ? 10 : z < 8 ? 16 : 28;
     ranked.slice(0, showN).forEach(function (c, idx) {
       var cp = capital(g.packId, c.id);
       if (!cp[1] && !cp[2]) return;
@@ -308,7 +308,7 @@
       var growth = clamp(((c.pop || 5) / 60) + (held[c.id] || 0) / 40 + (mine ? 0.35 : 0), 0.15, 1.6);
       var tier = growth > 0.95 ? 3 : growth > 0.5 ? 2 : 1;
       var pinR = clamp(2.2 + z * 0.42, 3, 7.5) * (mine ? 1.3 : 1);
-      if (z > 3.6) {
+      if (z > 5.8) {
         var bw = clamp(z * 0.5, 3, 7), base = y + pinR + 2;
         var bars = tier === 3 ? 7 : tier === 2 ? 5 : 3;
         for (var bi = 0; bi < bars; bi++) {
@@ -346,7 +346,7 @@
       d.lineWidth = 1.8; d.strokeStyle = mine ? "#8a5a12" : "rgba(58,42,10,0.9)"; d.stroke();
       d.beginPath(); d.arc(x, y, pinR * 0.42, 0, 7);
       d.fillStyle = mine ? "#5b2a86" : "#8a5a12"; d.fill();
-      if ((z > 4.6 && idx < 18) || mine)
+      if ((z > 99 && idx < 14) || mine) /* base map + v12 own capital names */
         text((mine ? "★ " : "") + cp[0], x, y - pinR - 9, mine ? 11.5 : 10.5,
           mine ? "rgba(80,50,6,0.98)" : "rgba(58,42,10,0.94)", false);
     });
@@ -379,7 +379,7 @@
           var fx = wx - 85 + (fh % 170), fy = wy - 60 + ((fh >> 8) % 120);
           d.beginPath(); d.arc(fx, fy, 1.4 + (fh % 3) * 0.7, 0, 7); d.fill();
         }
-        if (z > 3) text("❄ snow", wx, wy - 66, 10, "rgba(40,90,130,0.95)", true);
+        if (z > 12) text("❄ snow", wx, wy - 66, 10, "rgba(40,90,130,0.95)", true);
       } else {
         d.strokeStyle = "rgba(170,220,255,0.8)"; d.lineWidth = 1.7; d.lineCap = "round";
         for (var rn = 0; rn < 30; rn++) {
@@ -387,7 +387,7 @@
           var rx = wx - 85 + (rh % 170), ry = wy - 60 + ((rh >> 8) % 110);
           d.beginPath(); d.moveTo(rx, ry); d.lineTo(rx - 4, ry + 13); d.stroke();
         }
-        if (z > 3) text("🌧 rain", wx, wy - 66, 10, "rgba(24,84,130,0.95)", true);
+        if (z > 12) text("🌧 rain", wx, wy - 66, 10, "rgba(24,84,130,0.95)", true);
       }
     }
 
@@ -440,18 +440,7 @@
         fx, fy - band * 0.72, 11, "rgba(124,36,26,0.98)", false);
     });
 
-    /* season badge, top-right under HUD */
-    var seasonNames = ["🌸 Spring", "☀ Summer", "🍂 Autumn", "❄ Winter"];
-    var badge = seasonNames[season] + " · " + year;
-    d.font = "800 11px Georgia,serif";
-    var bw2 = d.measureText(badge).width + 20;
-    d.fillStyle = "rgba(246,231,195,0.9)";
-    d.strokeStyle = "rgba(138,90,18,0.9)"; d.lineWidth = 1.4;
-    d.beginPath();
-    if (d.roundRect) d.roundRect(W - bw2 - 10, 64, bw2, 24, 12); else d.rect(W - bw2 - 10, 64, bw2, 24);
-    d.fill(); d.stroke();
-    d.fillStyle = "rgba(80,56,10,0.98)"; d.textAlign = "center"; d.textBaseline = "middle";
-    d.fillText(badge, W - bw2 / 2 - 10, 76.5);
+    /* season badge removed in v17: HUD already shows season + year */
   }
 
   /* ============ FIX 1: briefing close timeout + fat targets ============ */
@@ -517,7 +506,7 @@
     try { draw(); } catch (e) {}
     try { fixBriefing(); } catch (e) {}
     try { fixRankings(); } catch (e) {}
-  }, 480);
+  }, 260);
 
   window.__SOVEREIGN_PASSC13__ = {
     stamp: "v-passc-13",
