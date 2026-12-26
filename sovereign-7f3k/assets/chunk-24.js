@@ -664,7 +664,7 @@
           return '<button type="button" class="sv12-tab' + (x[0] === currentTab ? " on" : "") +
             '" data-tab="' + x[0] + '">' + x[1] + "</button>";
         }).join("") + '</div><div id="sv12-body"></div>' +
-      '<p class="sv12-note">Build v-passc-17 · 1939 WWII · 1947 Cold War &amp; Partition · victory paths · rankings · profile · daily missions · leaner bundle</p></div>';
+      '<p class="sv12-note">Build v-passc-18 · 1939 WWII · 1947 Cold War &amp; Partition · victory paths · rankings · profile · daily missions · leaner bundle</p></div>';
     document.body.appendChild(modal);
     modal.addEventListener("click", function (e) {
       if (e.target === modal || e.target.hasAttribute("data-close")) closePanel();
@@ -800,7 +800,7 @@
   var SEAS = [["ATLANTIC OCEAN", -32, 18], ["PACIFIC OCEAN", -150, 5], ["INDIAN OCEAN", 78, -22],
     ["MEDITERRANEAN SEA", 16, 35.5], ["ARABIAN SEA", 63, 14], ["SOUTH CHINA SEA", 114, 14],
     ["CARIBBEAN SEA", -76, 15], ["ARCTIC OCEAN", 60, 78], ["BAY OF BENGAL", 89, 15]];
-  function drawMap() {
+  function drawMap() { /* v18 one-canvas: overlay off */ return;
     var hud = document.querySelector(".hud-bar");
     var api = window.__SV_MAP_API__;
     if (!hud || !api || !api.camera || document.querySelector(".game-panel,.pc-overlay,.sv12-modal,.sv11-modal")) {

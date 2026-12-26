@@ -737,7 +737,7 @@
       row("Graphics quality", "Low kills animation, shadows and the minimap for older phones. The map still renders only when it changes.",
         '<button class="sv7-act" data-set="quality" type="button">' +
         settings.quality.charAt(0).toUpperCase() + settings.quality.slice(1) + "</button>") +
-      '<p class="sv7-note">Build v-passc-17 · 1939 WWII · 1947 Cold War & Partition · victory · rankings · daily missions</p>';
+      '<p class="sv7-note">Build v-passc-18 · 1939 WWII · 1947 Cold War & Partition · victory · rankings · daily missions</p>';
     body.querySelectorAll("[data-set]").forEach(function (b) {
       b.addEventListener("click", function () {
         var k = b.dataset.set;
@@ -780,7 +780,7 @@
   var PORTS = [[28.97, 41.01], [12.34, 45.44], [-9.14, 38.72], [31.24, 30.06],
     [36.3, 33.5], [44.8, 41.7], [-0.13, 51.51], [72.8, 19.1], [14.25, -6.27]];
   var lastOverlay = 0;
-  function mapOverlay(d) {
+  function mapOverlay(d) { /* v18 one-canvas: overlay off */ return;
     if (settings.quality === "low") return;
     var now = performance.now();
     if (now - lastOverlay < 24) return;

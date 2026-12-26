@@ -518,7 +518,7 @@
           return '<button type="button" class="sv11-tab' + (x[0] === currentTab ? " on" : "") +
             '" data-tab="' + x[0] + '">' + x[1] + "</button>";
         }).join("") + '</div><div id="sv11-body"></div>' +
-      '<p class="sv11-note">Build v-passc-17 · 1206 Mongol · 1526 Babur · 1800 Britain &amp; Napoleon · exploration fleets · industrial revolution · trench fronts · coalitions · difficulty · save code</p></div>';
+      '<p class="sv11-note">Build v-passc-18 · 1206 Mongol · 1526 Babur · 1800 Britain &amp; Napoleon · exploration fleets · industrial revolution · trench fronts · coalitions · difficulty · save code</p></div>';
     document.body.appendChild(modal);
     modal.addEventListener("click", function (e) {
       if (e.target === modal || e.target.hasAttribute("data-close")) closePanel();
@@ -892,7 +892,7 @@
   overlay.style.cssText = "position:fixed;inset:0;z-index:27;pointer-events:none;display:none";
   document.body.appendChild(overlay);
   var lastKey = "", lastDraw = 0;
-  function drawMap() {
+  function drawMap() { /* v18 one-canvas: overlay off */ return;
     var hud = document.querySelector(".hud-bar");
     var api = window.__SV_MAP_API__;
     if (!hud || !api || !api.camera || document.querySelector(".game-panel,.pc-overlay,.sv11-modal,.sv10-modal") ||

@@ -716,7 +716,7 @@
     var owner = pack.countries.find(function (c) { return c.regions.some(function (r) { return r.id === rid; }); });
     return owner ? capital(pack.id, owner.id).slice(1) : null;
   }
-  function drawOverlay() {
+  function drawOverlay() { /* v18 one-canvas: overlay off */ return;
     var hud = document.querySelector(".hud-bar");
     var api = window.__SV_MAP_API__;
     if (!hud || !api || !api.camera || document.querySelector(".game-panel,.pc-overlay")) {
