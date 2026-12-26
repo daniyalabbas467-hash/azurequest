@@ -518,7 +518,7 @@
           return '<button type="button" class="sv11-tab' + (x[0] === currentTab ? " on" : "") +
             '" data-tab="' + x[0] + '">' + x[1] + "</button>";
         }).join("") + '</div><div id="sv11-body"></div>' +
-      '<p class="sv11-note">Build v-passc-13 · 1206 Mongol · 1526 Babur · 1800 Britain &amp; Napoleon · exploration fleets · industrial revolution · trench fronts · coalitions · difficulty · save code</p></div>';
+      '<p class="sv11-note">Build v-passc-14 · 1206 Mongol · 1526 Babur · 1800 Britain &amp; Napoleon · exploration fleets · industrial revolution · trench fronts · coalitions · difficulty · save code</p></div>';
     document.body.appendChild(modal);
     modal.addEventListener("click", function (e) {
       if (e.target === modal || e.target.hasAttribute("data-close")) closePanel();
