@@ -518,7 +518,7 @@
           return '<button type="button" class="sv11-tab' + (x[0] === currentTab ? " on" : "") +
             '" data-tab="' + x[0] + '">' + x[1] + "</button>";
         }).join("") + '</div><div id="sv11-body"></div>' +
-      '<p class="sv11-note">Build v-passc-18 · 1206 Mongol · 1526 Babur · 1800 Britain &amp; Napoleon · exploration fleets · industrial revolution · trench fronts · coalitions · difficulty · save code</p></div>';
+      '<p class="sv11-note">Build v19 · 1206 Mongol · 1526 Babur · 1800 Britain &amp; Napoleon · exploration fleets · industrial revolution · trench fronts · coalitions · difficulty · save code</p></div>';
     document.body.appendChild(modal);
     modal.addEventListener("click", function (e) {
       if (e.target === modal || e.target.hasAttribute("data-close")) closePanel();
@@ -1017,7 +1017,7 @@
       var s2 = ensureSv11(gm), pack2 = packOf(gm), me2 = meOf(gm);
       if (!pack2 || !me2) return undefined;
       var months = clamp(Math.floor(((gm.day || 0) - (s2.lastTickDay || 0)) / 30), (fleetDue || buildDue) ? 0 : 1, 12);
-      s2.lastTickDay = gm.day || 0;
+      s2.lastTickDay = (s2.lastTickDay || 0) + months * 30;
       var notes = [];
       /* fleet arrivals: reveal + outpost */
       s2.fleets = s2.fleets.filter(function (f) {

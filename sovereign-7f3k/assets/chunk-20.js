@@ -679,7 +679,7 @@
   function renderSaves(body, g) {
     var saves = readSaves();
     var slots = Object.keys(saves).sort(function (a, b) { return Number(a) - Number(b); });
-    body.innerHTML = '<p class="sv7-note">Slots 1–5 are the era campaigns. Copy your current reign into a spare slot (21–25) to keep parallel histories; every slot appears as a Continue card on the home screen.</p>';
+    body.innerHTML = '<p class="sv7-note">Slots 1–15 are the era campaigns. Copy your current reign into a spare slot (21–25) to keep parallel histories; every slot appears as a Continue card on the home screen.</p>';
     if (!slots.length) body.innerHTML += '<p class="sv7-note">No saves yet.</p>';
     slots.forEach(function (slot) {
       var st = null;
@@ -696,7 +696,7 @@
       row.querySelector("button").addEventListener("click", function (e) {
         if (!armed) { armed = true; e.target.textContent = "Tap again to delete"; return; }
         var s2 = readSaves(); delete s2[slot];
-        try { localStorage.setItem("sovereign-homescreen-saves-v1", JSON.stringify(s2)); } catch (err) {}
+        try { localStorage.setItem("sovereign-homescreen-saves-v1", JSON.stringify(s2)); } catch (err) { toast("Storage unavailable. No changes saved."); return; }
         toast("Slot " + slot + " deleted");
         openPanel("saves");
       });
@@ -713,7 +713,7 @@
           var s2 = readSaves();
           var snap = clone(live); snap.savedAt = Date.now();
           s2[String(slot)] = { state: JSON.stringify(snap), updatedAt: new Date().toISOString() };
-          try { localStorage.setItem("sovereign-homescreen-saves-v1", JSON.stringify(s2)); } catch (err) {}
+          try { localStorage.setItem("sovereign-homescreen-saves-v1", JSON.stringify(s2)); } catch (err) { toast("Storage unavailable. No changes saved."); return; }
           toast("Reign copied to slot " + slot + " — find it under Continue on the home screen");
           openPanel("saves");
         });
@@ -737,7 +737,7 @@
       row("Graphics quality", "Low kills animation, shadows and the minimap for older phones. The map still renders only when it changes.",
         '<button class="sv7-act" data-set="quality" type="button">' +
         settings.quality.charAt(0).toUpperCase() + settings.quality.slice(1) + "</button>") +
-      '<p class="sv7-note">Build v-passc-18 · 1939 WWII · 1947 Cold War & Partition · victory · rankings · daily missions</p>';
+      '<p class="sv7-note">Build v19 · 1939 WWII · 1947 Cold War & Partition · victory · rankings · daily missions</p>';
     body.querySelectorAll("[data-set]").forEach(function (b) {
       b.addEventListener("click", function () {
         var k = b.dataset.set;

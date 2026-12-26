@@ -705,7 +705,7 @@
   function regionCentre(pack, rid) {
     try {
       if (window.hl) {
-        var polys = window.hl(rid);
+        var polys = window.SVAtlas.geometry(pack,rid);
         if (polys && polys.length) {
           var pts = (polys[0].outer || polys[0]), sx = 0, sy = 0, n = 0;
           for (var i = 0; i < pts.length; i += Math.max(1, Math.floor(pts.length / 60))) { sx += pts[i][0]; sy += pts[i][1]; n++; }

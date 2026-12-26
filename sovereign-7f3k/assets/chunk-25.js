@@ -1,5 +1,5 @@
 
-/* SOVEREIGN v-passc-18 — NUCLEAR declutter. One canvas.
+/* SOVEREIGN v19 — NUCLEAR declutter. One canvas.
    His second video: v17's transform-lock still showed label soup, giant
    cranes/palms sliding, duplicate Tibesti/Caucasus, oasis / river-port /
    fault / monsoon labels at every zoom. Verdict: the stacked overlay
@@ -167,7 +167,7 @@
   try { balance(); } catch (e) {}
 
   window.__SOVEREIGN_PASSC18__ = {
-    stamp: "v-passc-18",
+    stamp: "v19",
     oneCanvas: true,
     labelCap: 25,
     overlaysDeleted: ["sv13", "sv14", "sv15", "sv16", "sv17"],
