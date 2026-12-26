@@ -737,7 +737,7 @@
       row("Graphics quality", "Low kills animation, shadows and the minimap for older phones. The map still renders only when it changes.",
         '<button class="sv7-act" data-set="quality" type="button">' +
         settings.quality.charAt(0).toUpperCase() + settings.quality.slice(1) + "</button>") +
-      '<p class="sv7-note">Build v-passc-9 · 1299 and 1566 playable · fleets · spies · crises · tolls · wonders · hotseat</p>';
+      '<p class="sv7-note">Build v-passc-10 · 1683 & 1914 playable · faith · dynasty · vassals · editor</p>';
     body.querySelectorAll("[data-set]").forEach(function (b) {
       b.addEventListener("click", function () {
         var k = b.dataset.set;
@@ -766,16 +766,10 @@
   }
 
   /* ================= map detail pass ================= */
-  var RANGES = [
-    ["ALPS", 10, 46.6], ["TAURUS", 33, 37.2], ["ZAGROS", 48, 33.5], ["ATLAS", -6, 31.5],
-    ["HINDU KUSH", 71, 36.3], ["HIMALAYAS", 84, 28.2], ["ANDES", -70, -22],
-    ["ROCKIES", -110, 44], ["CARPATHIANS", 25, 47.5], ["CAUCASUS", 44, 42.8],
-    ["PYRENEES", 0.5, 42.7], ["ETHIOPIAN HIGHLANDS", 38.5, 9.5]
-  ];
-  var RIVERS = [
-    ["Danube", 21, 44.8], ["Nile", 32.5, 22], ["Euphrates", 40, 35.5],
-    ["Indus", 70, 28], ["Niger", 2, 13.5], ["Volga", 48, 54], ["Rhine", 6.8, 50.5]
-  ];
+  /* v-passc-10 dedupe: range/river labels live in the detailed sv8 layer only
+     (Volga/Caucasus/Himalayas/Altai were drawn twice). Routes/ports remain. */
+  var RANGES = [];
+  var RIVERS = [];
   var ROUTES = [
     [[28.97, 41.01], [44.8, 41.7], [62.2, 34.35], [77.2, 28.6]],
     [[31.24, 30.06], [12.5, 41.9], [2.35, 48.86]],

@@ -486,7 +486,7 @@
       "<b>" + (empire ? "Call the volunteers" : "Recruitment drive") + "</b><small>Army +" +
       Math.max(3, Math.round(g.army * 0.06)) + ", −2 " + (empire ? "legitimacy" : "approval") +
       (musterReady ? "" : " · again in " + (30 - (g.day - sv8.musterDay)) + "d") + "</small></div>" +
-      '<p class="sv8-note">Build v-passc-9 · 1299 and 1566 · fleets · spies · hotseat · 1x = 8s/day, 2x = 4s, 4x = 2s</p>' +
+      '<p class="sv8-note">Build v-passc-10 · 1683 & 1914 · faith · vassals · 1x = 8s/day, 2x = 4s, 4x = 2s</p>' +
       "</div>";
     modal.addEventListener("click", function (e) {
       if (e.target === modal || e.target.hasAttribute("data-close")) { closeAdvisor(); return; }
@@ -1040,8 +1040,7 @@
           return '<button type="button" class="sv9-tab' + (x[0] === currentTab ? " on" : "") +
             '" data-tab="' + x[0] + '">' + x[1] + "</button>";
         }).join("") + '</div><div id="sv9-body"></div>' +
-      '<p class="sv9-note">Build v-passc-9 · 1299 &amp; 1566 playable · fleets · spies · crises · tolls · wonders · hotseat · ' +
-      '<a href="#" download>⬇ single-file zip</a></p></div>';
+      '<p class="sv9-note">Build v-passc-10 · 1683 Vienna &amp; 1914 Great War · faith · dynasty · vassals</p></div>';
     document.body.appendChild(modal);
     modal.addEventListener("click", function (e) {
       if (e.target === modal || e.target.hasAttribute("data-close")) closePanel();
