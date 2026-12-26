@@ -5,7 +5,7 @@
 // reads the campaign save (era, treasury, army, relations) for context.
 (function () {
   "use strict";
-  var STAMP = "v-passc-15";
+  var STAMP = "v-passc-16";
   var MEDIA = window.__SOVEREIGN_MEDIA__ || {};
   var PC_KEY = "sovereign-passc-v1";
   function loadPC() {
@@ -288,7 +288,7 @@
       '<div class="bottom"><div class="stage">Raising the banners</div><div class="tip"></div>' +
       '<div class="barwrap" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100"><div class="bar"></div></div>' +
       '<div class="pct">Loading your realm · <span>0</span>% · tap to continue</div>' +
-      '<div class="stamp">☀ Build ' + STAMP + " · rivers by discharge · snowline seasons · straits · volcanoes · border glow</div></div>";
+      '<div class="stamp">☀ Build ' + STAMP + " · province capitals · cranes · monsoons · ice roads · bright aurora</div></div>";
     document.body.appendChild(el);
     var bar = el.querySelector(".bar"), pctEl = el.querySelector(".pct span"),
         tipEl = el.querySelector(".tip"), wrap = el.querySelector(".barwrap");
