@@ -256,11 +256,21 @@
         d.save(); d.translate(bx, by);
         d.fillStyle = "rgba(60,40,10,0.25)";
         d.beginPath(); d.ellipse(0, 16, 22, 5, 0, 0, 7); d.fill();
-        d.fillStyle = col;
-        d.beginPath(); d.roundRect(-19, -11, 38, 24, 5); d.fill();
-        d.strokeStyle = "#f6dc8a"; d.lineWidth = 1.6; d.stroke();
-        d.strokeStyle = "rgba(255,246,220,0.9)"; d.lineWidth = 2.2;
-        d.beginPath(); d.moveTo(-13, 0); d.lineTo(13, 0); d.stroke();
+        if (window.__SV_SPRITE__) {
+          window.__SV_SPRITE__(d, "war", true, 0, 2, 1.05, flip, i * 1.7, [0, 0], [10, 0]);
+        } else {
+          for (var f = -1; f <= 1; f++) {
+            var fx = f * 13;
+            d.strokeStyle = "#4a3418"; d.lineWidth = 2.2;
+            d.beginPath(); d.moveTo(fx + 6 * flip, 12); d.lineTo(fx + 10 * flip, -20); d.stroke();
+            d.fillStyle = col;
+            d.beginPath(); d.moveTo(fx - 5, 13); d.lineTo(fx - 4, -6); d.lineTo(fx + 4, -6); d.lineTo(fx + 5, 13); d.closePath(); d.fill();
+            d.fillStyle = "#e0ac69"; d.beginPath(); d.arc(fx, -10, 4.4, 0, 7); d.fill();
+            d.fillStyle = "#8a8f96"; d.beginPath(); d.arc(fx, -12, 4.6, Math.PI, 0); d.fill();
+            d.fillStyle = col; d.beginPath(); d.ellipse(fx - 6 * flip, 2, 4, 7, 0, 0, 7); d.fill();
+            d.strokeStyle = "#f6dc8a"; d.lineWidth = 1.2; d.stroke();
+          }
+        }
         d.restore();
       }
       /* standard */
@@ -318,7 +328,8 @@
     var base = Math.round(ratio * 100);
     var supplyHit = -Math.round(supplyRisk / 6);
     var morale = youStr >= foeStr ? 6 : -6;
-    var chance = Math.max(4, Math.min(96, base + terrain.chance + supplyHit + morale));
+    var rawChance = base + terrain.chance + supplyHit + morale;
+    var chance = Math.max(4, Math.min(96, rawChance));
     var box = document.getElementById("sv5-war");
     if (!box) {
       box = document.createElement("div");
@@ -329,15 +340,18 @@
       var w = Math.max(3, Math.min(100, Math.abs(val)));
       return '<div class="sv5-bar"><span class="lab">' + label + '</span>' +
         '<span class="track"><span class="fill ' + cls + '" style="display:block;width:' + w + '%"></span></span>' +
-        '<span class="val">' + (val > 0 ? "+" : "") + val + (suffix || "") + "</span></div>";
+        '<span class="val">' + val + (suffix || "") + "</span></div>";
     }
     box.innerHTML =
       '<div class="sv5-card"><h4>⚔ Deployment — before the first arrow</h4>' +
       '<canvas id="sv5-deploy" width="760" height="400" aria-label="Deployment map"></canvas>' +
       bar("Victory chance", chance, chance >= 60 ? "good" : chance >= 42 ? "" : "bad", "%") +
-      '<p style="margin:.35rem 0 .1rem;font-size:12.5px"><b>Why:</b> strength ' + base +
-      "% · ground " + terrain.chance + "% · supply " + supplyHit + "% · morale " +
-      (morale > 0 ? "+" : "") + morale + "%</p></div>" +
+      '<p style="margin:.35rem 0 .1rem;font-size:12.5px"><b>Why:</b> strength share ' + base +
+      "% " + (terrain.chance < 0 ? "− ground " + Math.abs(terrain.chance) : "+ ground " + terrain.chance) +
+      " − supply risk " + Math.abs(supplyHit) +
+      (morale >= 0 ? " + morale " + morale : " − morale " + Math.abs(morale)) +
+      " = <b>" + rawChance + "%</b>" +
+      (rawChance !== chance ? " (held to " + chance + "% — no battle is certain)" : "") + "</p></div>" +
       '<div class="sv5-card"><h4>🧭 March &amp; supply risk — ' + days + " days over " +
       esc(terrain.label.toLowerCase()) + "</h4>" +
       bar("Supply risk", supplyRisk, supplyRisk >= 60 ? "bad" : supplyRisk >= 38 ? "" : "good", "%") +
@@ -669,5 +683,5 @@
   new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
   document.addEventListener("click", function () { setTimeout(schedule, 90); }, true);
   schedule();
-  window.__SOVEREIGN_PASSC5__ = { stamp: "v-passc-5", openLedger: openLedger, music: setMusic };
+  window.__SOVEREIGN_PASSC5__ = { stamp: "v-passc-6", openLedger: openLedger, music: setMusic };
 })();

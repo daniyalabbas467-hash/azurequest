@@ -5,7 +5,7 @@
 // reads the campaign save (era, treasury, army, relations) for context.
 (function () {
   "use strict";
-  var STAMP = "v-passc-5";
+  var STAMP = "v-passc-6";
   var MEDIA = window.__SOVEREIGN_MEDIA__ || {};
   var PC_KEY = "sovereign-passc-v1";
   function loadPC() {
@@ -380,7 +380,7 @@
     if (era() === "empire" && EUROPE[cid])
       return [{ id: "menatarms", name: "Men-at-Arms", max: 40, str: 2.2, cost: 420, desc: "Armoured knights and retainers" },
          { id: "crossbow", name: "Crossbow Company", max: 40, str: 2.4, cost: 460, desc: "Steel crossbows of the field" },
-         { id: "bombard", name: "Bombard Battery", max: 20, str: 4.2, cost: 1400, desc: "Wall-breaking bronze bombards" },
+         { id: "bombard", name: "Bombard Battery", max: 20, str: 4.2, cost: 1850, desc: "Wall-breaking bronze bombards" },
          { id: "galley", name: "War Galleys", max: 20, str: 1.8, cost: 650, desc: "Oared warships of the straits" }];
     if (era() === "empire" && cid !== "ottoman")
       return [{ id: "guard", name: cid === "safavid" ? "Qizilbash Guard" : cid === "mamluks" ? "Mamluk Faris" : "Household Guard", max: 40, str: 2.3, cost: 440, desc: "The ruler's own elite" },
@@ -388,14 +388,14 @@
          { id: "bombard", name: "Siege Train", max: 20, str: 4.0, cost: 1350, desc: "Bombards and engineers" },
          { id: "galley", name: "War Galleys", max: 20, str: 1.8, cost: 650, desc: "Oared warships of the straits" }];
     return era() === "empire"
-      ? [{ id: "janissary", name: "Janissary Orta", max: 40, str: 2.2, cost: 420, desc: "Elite household infantry" },
-         { id: "sipahi", name: "Sipahi Cavalry", max: 40, str: 2.6, cost: 520, desc: "Timar horsemen of the provinces" },
+      ? [{ id: "janissary", name: "Janissary Orta", max: 40, str: 2.2, cost: 560, desc: "Elite household infantry" },
+         { id: "sipahi", name: "Sipahi Cavalry", max: 40, str: 2.6, cost: 690, desc: "Timar horsemen of the provinces" },
          { id: "bombard", name: "Great Bombard Battery", max: 20, str: 4.2, cost: 1400, desc: "Wall-breaking bronze bombards" },
          { id: "galley", name: "War Galleys", max: 20, str: 1.8, cost: 650, desc: "Oared warships of the straits" }]
-      : [{ id: "infantry", name: "Infantry Brigades", max: 40, str: 2.0, cost: 380, desc: "Boots on the ground" },
-         { id: "tanks", name: "Armoured Divisions", max: 30, str: 3.4, cost: 1100, desc: "Tanks and APCs" },
-         { id: "jets", name: "Jet Squadrons", max: 20, str: 4.0, cost: 1600, desc: "Air superiority" },
-         { id: "ships", name: "Warships", max: 16, str: 2.6, cost: 1300, desc: "Frigates and destroyers" }];
+      : [{ id: "infantry", name: "Infantry Brigades", max: 40, str: 2.0, cost: 510, desc: "Boots on the ground" },
+         { id: "tanks", name: "Armoured Divisions", max: 30, str: 3.4, cost: 1470, desc: "Tanks and APCs" },
+         { id: "jets", name: "Jet Squadrons", max: 20, str: 4.0, cost: 2150, desc: "Air superiority" },
+         { id: "ships", name: "Warships", max: 16, str: 2.6, cost: 1740, desc: "Frigates and destroyers" }];
   }
   function capitalXY(id) {
     var c = packCountry(id);
@@ -468,7 +468,7 @@
     function totals() {
       var str = pc.volunteers || 0, cost = 0;
       us.forEach(function (u) { str += counts[u.id] * u.str; cost += counts[u.id] * u.cost; });
-      return { str: Math.round(str), cost: cost, supply: Math.round(cost * 0.012) };
+      return { str: Math.round(str), cost: cost, supply: Math.round(cost * 0.018) };
     }
     function render() {
       us.forEach(function (u) { body.querySelector("#n-" + u.id).textContent = counts[u.id] + " ×"; });
@@ -1149,7 +1149,13 @@
                      : "Volunteers enlist for the next campaign (+12 strength).",
         cost: 0 }
     ];
-    return items.filter(function (i) { return !pc.resolved[i.id]; });
+    var _seenL = {};
+    return items.filter(function (i) {
+      if (pc.resolved[i.id]) return false;
+      var key = i.id + "|" + i.title;
+      if (_seenL[key]) return false;
+      _seenL[key] = 1; return true;
+    });
   }
   function openInbox() {
     var empire = era() === "empire";
@@ -1162,7 +1168,9 @@
                     : empire ? "No petitions, " + terms().address + ". The " + terms().court.toLowerCase() + " is quiet." : "Inbox zero, Mr. President.") +
       "”</div></div>" +
       '<div id="pc-inbox-list"></div>' +
-      (pc.reports.length ? '<h3 style="margin:.8rem 0 .2rem">Battle reports</h3>' + pc.reports.slice(0, 5).map(function (r) {
+      (pc.reports.length ? '<h3 style="margin:.8rem 0 .2rem">Battle reports</h3>' + pc.reports.filter(function (r, ix, arr) {
+        return arr.findIndex(function (x) { return x.day === r.day && x.target === r.target && x.won === r.won; }) === ix;
+      }).slice(0, 5).map(function (r) {
         return '<div class="pc-card" style="margin:.4rem 0">Day ' + r.day + " · " + esc(r.target) + " — <b>" +
           (r.won ? "VICTORY" : r.retreated ? "retreat" : "DEFEAT") + "</b> · losses " + fmt(r.myLoss) +
           " vs " + fmt(r.foeLoss) + " · +" + r.xp + " XP</div>";

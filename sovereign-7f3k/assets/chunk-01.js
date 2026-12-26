@@ -26,7 +26,11 @@ var T={
  venice:{court:"Senate",courtTitle:"The Senate",advisor:"Grand Chancellor",address:"Your Serenity",currency:"ducat",rail:"Senate",council:"Council of Sovereigns"},
  castile:{court:"Royal Council",courtTitle:"Royal Council",advisor:"Chancellor",address:"Your Majesty",currency:"maravedí",rail:"Council",council:"Council of Sovereigns"},
  portugal:{court:"Royal Council",courtTitle:"Royal Council",advisor:"Chancellor",address:"Your Majesty",currency:"cruzado",rail:"Council",council:"Council of Sovereigns"},
- rhodes:{court:"Chapter Council",courtTitle:"Chapter Council",advisor:"Grand Commander",address:"My Lord Grand Master",currency:"ducat",rail:"Council",council:"Council of Sovereigns"}
+ rhodes:{court:"Chapter Council",courtTitle:"Chapter Council",advisor:"Grand Commander",address:"My Lord Grand Master",currency:"ducat",rail:"Council",council:"Council of Sovereigns"},
+ mali:{court:"Mansa's Court",courtTitle:"The Mansa's Court",advisor:"Kankoro-Sigui",address:"My Mansa",currency:"gold dust (mithqal)",rail:"Court",council:"Council of Sovereigns"},
+ songhai:{court:"Askia's Court",courtTitle:"The Askia's Court",advisor:"Hi-Koy, chief minister",address:"My Askia",currency:"gold dust",rail:"Court",council:"Council of Sovereigns"},
+ ethiopia:{court:"Imperial Court",courtTitle:"The Imperial Court",advisor:"Tsehafi Te'ezaz",address:"Your Imperial Majesty",currency:"salt bars (amole)",rail:"Court",council:"Council of Sovereigns"},
+ kongo:{court:"Mani Kongo's Court",courtTitle:"The Mani Kongo's Court",advisor:"Mani Vunda, chief counsellor",address:"My Mani Kongo",currency:"nzimbu shells",rail:"Court",council:"Council of Sovereigns"}
 };
 var DEF={court:"Royal Council",courtTitle:"Royal Council",advisor:"Chancellor",address:"Your Majesty",currency:"ducat",rail:"Council",council:"Council of Sovereigns"};
 window.__SV_T=function(id){return T[id]||DEF};
