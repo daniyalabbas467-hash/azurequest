@@ -652,7 +652,7 @@
           return '<button type="button" class="sv10-tab' + (x[0] === currentTab ? " on" : "") +
             '" data-tab="' + x[0] + '">' + x[1] + "</button>";
         }).join("") + '</div><div id="sv10-body"></div>' +
-      '<p class="sv10-note">Build v-passc-11 · faith spread · assimilation · marriages &amp; claims · vassals · scenario editor · ambience</p></div>';
+      '<p class="sv10-note">Build v-passc-13 · faith spread · assimilation · marriages &amp; claims · vassals · scenario editor · ambience</p></div>';
     document.body.appendChild(modal);
     modal.addEventListener("click", function (e) {
       if (e.target === modal || e.target.hasAttribute("data-close")) closePanel();
@@ -1262,7 +1262,7 @@
   function drawFaith() {
     var hud = document.querySelector(".hud-bar");
     var api = window.__SV_MAP_API__;
-    if (!faithMode || !hud || !api || !api.camera || document.querySelector(".game-panel,.pc-overlay") || document.querySelector('[role="dialog"][aria-label="Advisor briefing"]')) {
+    if (!faithMode || !hud || !api || !api.camera || document.querySelector(".game-panel,.pc-overlay") || document.querySelector('[role="dialog"][aria-label="Advisor briefing"],[role="dialog"][aria-label="Advisor tutorial"]')) {
       overlay.style.display = "none"; return;
     }
     var cam = api.camera(), g = game(), pack = packOf(g);

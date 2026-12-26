@@ -664,7 +664,7 @@
           return '<button type="button" class="sv12-tab' + (x[0] === currentTab ? " on" : "") +
             '" data-tab="' + x[0] + '">' + x[1] + "</button>";
         }).join("") + '</div><div id="sv12-body"></div>' +
-      '<p class="sv12-note">Build v-passc-12 · 1939 WWII · 1947 Cold War &amp; Partition · victory paths · rankings · profile · daily missions · leaner bundle</p></div>';
+      '<p class="sv12-note">Build v-passc-13 · 1939 WWII · 1947 Cold War &amp; Partition · victory paths · rankings · profile · daily missions · leaner bundle</p></div>';
     document.body.appendChild(modal);
     modal.addEventListener("click", function (e) {
       if (e.target === modal || e.target.hasAttribute("data-close")) closePanel();
@@ -731,7 +731,7 @@
     body.innerHTML = html;
   }
   function renderDaily(body, g, pack) {
-    var html = '<div class="sv12-row"><b>📅 Today\'s missions</b><small>Three fresh orders every real day, judged on your live campaign. Claim for XP and treasury; streaks multiply pride, not math.</small></div>';
+    var html = '<div class="sv12-row"><b>📅 Today\'s missions</b><small>Three fresh orders every real day, judged on your live campaign — each one feeds a Victory Path (conquest, wealth, prestige, faith or endurance). Claim for XP and treasury; streaks multiply pride, not math.</small></div>';
     dailyMissions(g).forEach(function (m) {
       var ready = m.value >= m.target && !m.done;
       html += '<div class="sv12-row">' +
