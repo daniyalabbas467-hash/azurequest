@@ -737,7 +737,7 @@
       row("Graphics quality", "Low kills animation, shadows and the minimap for older phones. The map still renders only when it changes.",
         '<button class="sv7-act" data-set="quality" type="button">' +
         settings.quality.charAt(0).toUpperCase() + settings.quality.slice(1) + "</button>") +
-      '<p class="sv7-note">Build v-passc-10 · 1683 & 1914 playable · faith · dynasty · vassals · editor</p>';
+      '<p class="sv7-note">Build v-passc-11 · 1206 Mongol · 1526 Babur · 1800 Britain · exploration · industry</p>';
     body.querySelectorAll("[data-set]").forEach(function (b) {
       b.addEventListener("click", function () {
         var k = b.dataset.set;
