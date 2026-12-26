@@ -112,4 +112,16 @@ div:has(>button[aria-label="Missions"]) .rail-btn{width:2.55rem!important;height
  .game-panel .war-card{height:8.6rem!important}
 }
 
-body{font-family:Georgia,serif;max-width:42rem;margin:2rem auto;padding:0 1rem;background:#fff8e2;color:#33270e;line-height:1.6}
+body{font-family:Georgia,serif;max-width:42rem;margin:2rem auto;padding:0 1rem;background:#fff8e2;color:#33270e;line-height:1.6}#sv-globe{margin:auto;position:fixed;inset:0;border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;color:#fff3cd;background:radial-gradient(ellipse at 46% 43%,#14435a,#081e30 55%,#04111c);font-family:system-ui}
+#sv-globe canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#sv-globe canvas:active{cursor:grabbing}
+#sv-globe header,#sv-globe footer{position:absolute;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;gap:10px}
+#sv-globe header{top:max(8px,env(safe-area-inset-top))}
+#sv-globe footer{bottom:max(8px,env(safe-area-inset-bottom));font-size:12px;color:#cedfe5}
+#sv-globe small{display:block;font:600 10px system-ui;letter-spacing:.23em;color:#e2be79}
+#sv-globe strong{font:18px Georgia,serif}
+#sv-globe button{border:1px solid #dfc1857a;border-radius:10px;padding:10px 14px;min-height:42px;color:#ffe7b3;background:#123344;font:600 13px system-ui;white-space:nowrap}
+.zoom-rail .rail-btn{border-radius:11px!important;background:linear-gradient(#183f45,#102a32)!important;color:#ffe8ac!important;border:1px solid #ddbe8077!important;box-shadow:0 2px 6px #00162655!important}
+.zoom-rail .rail-btn.active{background:#efd497!important;color:#112b30!important}
+@media(max-height:480px){.zoom-rail .rail-btn{min-height:0!important;height:34px!important;width:38px!important}.zoom-rail{gap:3px!important}}
+@media(prefers-reduced-motion:reduce){#sv-globe,.rail-btn{transition:none!important}}

@@ -6,7 +6,7 @@
 (function(){
   var KEY="sovereign-homescreen-saves-v1";
   var _cache=null;
-  function load(){ if(_cache) return _cache; try{ _cache=JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ _cache={}; } return _cache; }
+  function load(){  try{ _cache=JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ throw new Error("Cannot read campaign storage"); } return _cache; }
   function store(v){ _cache=v; localStorage.setItem(KEY, JSON.stringify(v)); }
   function handle(action,args){
     var saves=load();
