@@ -5,7 +5,7 @@
 // reads the campaign save (era, treasury, army, relations) for context.
 (function () {
   "use strict";
-  var STAMP = "v19";
+  var STAMP = "v23.1";
   var MEDIA = window.__SOVEREIGN_MEDIA__ || {};
   var PC_KEY = "sovereign-passc-v1";
   function loadPC() {
@@ -264,63 +264,7 @@
   ].join("\n");
   document.head.appendChild(css);
 
-  /* ---------------- loading screen (never stuck) ---------------- */
-  (function loading() {
-    var empire = era() === "empire";
-    var art = empire ? (MEDIA["art-02"] || MEDIA["art-01"]) : (MEDIA["art-01"] || MEDIA["art-02"]);
-    var art2 = empire ? MEDIA["art-01"] : MEDIA["art-02"];
-    var tips = empire
-      ? ["Tip: Constantinople's walls fall to great bombards — raise a foundry first.",
-         "Tip: in the War Room, set your force with the sliders — then command the battle yourself.",
-         "Tip: winter slows sieges. Campaign in spring, like the great captains did.",
-         "Tip: the council of sovereigns can bless a war — or forbid one."]
-      : ["Tip: trade deals pay you every single day — sign two early.",
-         "Tip: in the War Room, set your force with the sliders — then command the battle yourself.",
-         "Tip: invade without a UN mandate and relations burn. Win the vote first.",
-         "Tip: wars are won region by region. Garrison what you capture, or it revolts."];
-    var el = document.createElement("div");
-    el.id = "pc-loading"; el.setAttribute("role", "button"); el.setAttribute("aria-label", "Loading — tap to continue");
-    el.innerHTML =
-      (art ? '<img class="art" alt="" decoding="async" src="' + art + '">' : "") +
-      '<div class="shade"></div>' +
-      '<div class="top"><div class="crown"><svg width="34" height="34" viewBox="0 0 24 24" fill="#f6dc8a" aria-hidden="true"><path d="M3 18h18l-1.6-9.2-4.9 3.6L12 5l-2.5 7.4-4.9-3.6L3 18zm0 2h18v1.6H3V20z"/></svg></div>' +
-      "<h1>SOVEREIGN</h1><div class=\"sub\">" + (empire ? "Sultan of Empires · The Conquest Era" : "President of the World · Sultan of Empires") + "</div></div>" +
-      '<div class="bottom"><div class="stage">Raising the banners</div><div class="tip"></div>' +
-      '<div class="barwrap" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100"><div class="bar"></div></div>' +
-      '<div class="pct">Loading your realm · <span>0</span>% · tap to continue</div>' +
-      '<div class="stamp">☀ Build ' + STAMP + " · Atlas Edition</div></div>";
-    document.body.appendChild(el);
-    var bar = el.querySelector(".bar"), pctEl = el.querySelector(".pct span"),
-        tipEl = el.querySelector(".tip"), wrap = el.querySelector(".barwrap");
-    var tip = Math.floor(Math.random() * tips.length);
-    tipEl.textContent = tips[tip];
-    var started = Date.now(), DURATION = 650, done = false;
-    var stages = ["Raising the banners", "Painting the living map", "Summoning the council", "Opening the gates"];
-    var stageEl = el.querySelector(".stage");
-    var timer = setInterval(function () {
-      var t = Math.min(1, (Date.now() - started) / DURATION);
-      var eased = 1 - Math.pow(1 - t, 3);
-      var pct = Math.round(eased * 100);
-      bar.style.width = pct + "%"; pctEl.textContent = pct;
-      if (stageEl) stageEl.textContent = stages[Math.min(stages.length - 1, Math.floor(t * stages.length))];
-      wrap.setAttribute("aria-valuenow", pct);
-      if (t >= 1) finish();
-    }, 50);
-    var tipTimer = setInterval(function () { tip = (tip + 1) % tips.length; tipEl.textContent = tips[tip]; }, 2600);
-    function finish() {
-      if (done) return; done = true;
-      var reactLoader = document.querySelector("button[aria-label='Loading — tap to continue']");
-      if (reactLoader) { try { reactLoader.click(); } catch (e) {} }
-      clearInterval(timer); clearInterval(tipTimer);
-      bar.style.width = "100%"; pctEl.textContent = "100";
-      el.style.pointerEvents = "none";
-      el.style.transition = "opacity .18s"; el.style.opacity = "0";
-      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 60);
-    }
-    el.addEventListener("pointerdown", finish);
-    setTimeout(finish, 900);             // auto-dismiss
-    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1600); // hard failsafe
-  })();
+  /* loading screen: single React loader in chunk-16 (v23.1) — duplicate pc-loading removed */
 
   /* ---------------- shared panel helpers ---------------- */
   var openOverlay = null;
