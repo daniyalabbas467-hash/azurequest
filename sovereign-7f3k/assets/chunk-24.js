@@ -664,7 +664,7 @@
           return '<button type="button" class="sv12-tab' + (x[0] === currentTab ? " on" : "") +
             '" data-tab="' + x[0] + '">' + x[1] + "</button>";
         }).join("") + '</div><div id="sv12-body"></div>' +
-      '<p class="sv12-note">Build v22.1 · 1939 WWII · 1947 Cold War &amp; Partition · victory paths · rankings · profile · daily missions · leaner bundle</p></div>';
+      '<p class="sv12-note">Build v19 · 1939 WWII · 1947 Cold War &amp; Partition · victory paths · rankings · profile · daily missions · leaner bundle</p></div>';
     document.body.appendChild(modal);
     modal.addEventListener("click", function (e) {
       if (e.target === modal || e.target.hasAttribute("data-close")) closePanel();

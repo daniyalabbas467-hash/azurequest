@@ -138,7 +138,7 @@ window.SVGraphics = (() => {
       panel.querySelectorAll('[data-lvl]').forEach(b => b.onclick = () => { setLevel(+b.dataset.lvl); render(); });
       panel.querySelector('#sv22-close').onclick = () => panel.style.display = 'none';
     }
-    setInterval(()=>{btn.style.display=window.__SV_GAME__?'block':'none';if(!window.__SV_GAME__)panel.style.display='none';},400);
+    setInterval(()=>{const inGame=!!window.__SV_GAME__||(!!document.querySelector('canvas')&&/Provinces|More/.test(document.body.innerText||''));btn.style.display=inGame?'block':'none';if(!inGame)panel.style.display='none';},400);
     btn.onclick = () => { panel.style.display = panel.style.display === 'none' ? 'block' : 'none'; render(); };
     document.body.append(btn, panel);
     window.addEventListener('keydown', e => { if (e.key >= '0' && e.key <= '9' && !e.metaKey && !e.ctrlKey) setLevel(+e.key); });

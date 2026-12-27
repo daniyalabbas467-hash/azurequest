@@ -25,3 +25,26 @@ html body .sv20-session>section.game-panel .panel-head {flex-shrink:0}
 @keyframes sv20-enter{from{opacity:.3;transform:translateX(15px)}to{opacity:1;transform:none}}
 
 #sv20-shell .sv20-help {padding:7px;color:#dce4de;line-height:1.48} #sv20-shell .sv20-help strong {color:#efcd86}
+.realm21{font:500 14px/1.46 -apple-system,system-ui,sans-serif;color:#e6efeb;background:#102732;padding:12px;border-radius:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.realm21 h3{font:bold 19px/1.3 Georgia,serif;color:#ffe4a7}
+.realm21 p{margin:4px 0;color:#d6e6e3}
+.realm21 button,.realm21 select{padding:9px 12px;min-height:42px;cursor:pointer;border:1px solid #68867e;border-radius:8px;background:#214848;color:#fff3cd;font:600 13px system-ui;max-width:100%}
+.realm21 button.on,.realm21 button:active{background:#f1ce87;color:#12232c;border-color:#fce1a8}
+.realm21 button:disabled{opacity:.55;cursor:default}
+.r21row,.r21select,.r21tabs{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.r21tabs{flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x;position:sticky;top:0;background:#102732;padding-block:5px;z-index:1}
+.r21tabs button{flex:1}
+.r21select select{flex:1;min-width:120px;font-size:16px}
+.r21box{border:1px solid #466068;padding:13px;background:#163540;border-radius:11px;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.r21box button{margin-top:auto}
+.r21stats,.r21grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,182px),1fr))}
+.r21stats{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+.r21metric{display:grid;background:#0b222c;border-radius:8px;padding:9px;color:#fff4db;overflow-wrap:anywhere}
+.r21metric small,.realm21 .tag{letter-spacing:.06em;color:#c6d9d9}
+.r21metric b{font:bold 17px Georgia,serif}
+.realm21 progress{width:100%;accent-color:#edcd85}
+.realm21 .red{color:#ffaf96}.realm21 .green{color:#92e6c0}
+.r21scroll{overflow-x:auto;touch-action:pan-x pan-y}
+.realm21 table{font-variant-numeric:tabular-nums;width:100%;font-size:13px;color:#e6f3f2;text-align:right;border-collapse:collapse}
+.realm21 td,.realm21 th{white-space:nowrap;border-bottom:1px solid #35505b;padding:8px}
+.realm21 th{color:#ebca92;text-align:right}.realm21 .first,.realm21 th:first-child{text-align:left}

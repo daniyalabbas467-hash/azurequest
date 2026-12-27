@@ -3,6 +3,7 @@
 window.SVHud=(()=>{
  const Math=window.Math, gold='#ebcc8c',white='#fff5df',mist='#afc8c6';
  const lines={
+  provinces:'M2 21H22M4 21V8H9V21M15 21V8H20V21M9 12H15M3 8L6.5 3L10 8ZM14 8L17.5 3L21 8ZM12 21V17',
   home:'M3 11L12 3L21 11M5 10V21H19V10 M10 21V15H14V21',
   govern:'M3 6L7 11L12 4L17 11L21 6L19 17H5ZM6 20H18',
   economy:'M3 7C3 3 16 3 16 7C16 11 3 11 3 7ZM3 7V15C3 18 11 19 13 17M3 11C4 14 13 15 16 11V7 M20 10V17M16 14L20 10L24 14',
@@ -53,6 +54,7 @@ window.SVHud=(()=>{
   });
   add('search','Find a realm',end,top,ew,h,'top');add('alerts','Dispatches and decisions',end+ew,top,ew,h,'top');
   const nav=[['govern',m.old?'Court':'Govern'],['economy','Economy'],['research','Research'],['diplomacy','Diplomacy'],['military','Military'],['more','More']];
+  if(w>=630)nav.splice(2,0,['provinces','Provinces']);
   if(w<492)nav.splice(2,1);
   if(w<378)nav.splice(2,1);
   const play=w<470?44:52,time=Math.min(138,Math.max(w<390?82:96,w*.19)),button=(w-time-play)/nav.length;
@@ -153,10 +155,18 @@ window.SVHud=(()=>{
    window.addEventListener('keydown',keys);return ()=>{window.removeEventListener('keydown',keys);prior?.focus?.({preventScroll:true})};
   },[page]);
   function show(key){filter('');setPage(key)}
-  function go(tab){show('');e.setTab(tab)}
+  function go(tab){if(tab==='provinces')e.setSpeed(0);show('');e.setTab(tab)}
   function legacy(id){const node=document.getElementById(id);if(node){show('');node.click()}else e.setToast('This tool is still loading. Try again in a moment.')}
   function speed(n){if(n)last.current=n;show('');e.setSpeed(n)}
+  const sounds=y2({count:g.wars.length,built:g.stats.built});
+  O1(()=>{
+   const prior=sounds.current;
+   if(g.wars.length>prior.count)Realm21.cue('war',e.sound,p.startYear);
+   else if(g.stats.built>prior.built)Realm21.cue('built',e.sound,p.startYear);
+   sounds.current={count:g.wars.length,built:g.stats.built};
+  },[g.wars.length,g.stats.built]);
   function run(id){
+   Realm21.cue('tap',e.sound,p.startYear);
    if(id==='play'||id==='pause')return speed(id==='play'?last.current:0);
    if(id==='plus'||id==='minus')return e.api.current?.zoomBy(id==='plus'?.67:1.5);
    if(id==='locate'){e.setSelected(null);return e.api.current?.resetView()}
@@ -176,9 +186,9 @@ window.SVHud=(()=>{
     rows.push(c('button',{type:'button',className:'sv20-row'+(active?' chosen':''),onClick:fn,children:[c('span',{children:title},'name'),caption&&c('small',{children:caption},'detail')]},title+rows.length));
    }
    if(page==='more'){
-    for(const [id,title] of Object.entries({world:'Briefing and missions',ministries:'Ministries and construction',trade:'Trade',ledger:'Ledger',stats:'Country statistics',govern:info.old?'Court':'Govern',economy:'Economy',research:'Research',diplomacy:'Diplomacy',military:'Military'}))item(title,()=>go(id));
+    for(const [id,title] of Object.entries({provinces:'Provinces and supply',world:'Briefing and missions',ministries:'Ministries and construction',trade:'Trade',ledger:'Ledger',stats:'Country statistics',govern:info.old?'Court':'Govern',economy:'Economy',research:'Research',diplomacy:'Diplomacy',military:'Military'}))item(title,()=>go(id));
     item('Map and globe',()=>show('layers'));item('Dispatches',()=>show('alerts'));item('How to play',()=>show('help'));
-    item('Save now',()=>{show('');e.onSaveNow()});item('Sound effects',e.toggleSound,e.sound?'On':'Off');
+    item('Download campaign backup',()=>Realm21.backup(g));item('Save now',()=>{show('');e.onSaveNow()});item('Sound effects',e.toggleSound,e.sound?'On':'Off');
     item('Fullscreen and installation',()=>{show('');e.fullscreen()});
     for(const [title,id] of modules)item(title,()=>legacy(id));
    }
@@ -188,12 +198,14 @@ window.SVHud=(()=>{
      ['Inspect a realm','Tap a border, a name or a city. The magnifier finds a realm by its name, ruler or capital.'],
      ['Choose a map','Open Layers on the right for terrain, politics and resources. Choose 3D for a globe. Tap the globe to move the map.'],
      ['Rule','Tap your ruler for missions. The envelope lists decisions and shortages. Open More to build, trade and save.'],
+     ['Manage a province','Open Provinces, choose a district and commission a project. Tap its crane on the map to reopen it. Use the date to advance. Watch the envelope for threats.'],
+     ['Back up a campaign','In More, download the campaign backup. To restore, paste the text into the save code importer and confirm.'],
      ['Advance time','Tap Play to begin. Tap the date for speeds or to advance up to 30 days. Major events can pause time.'],
      ['Read the map','Gold marks your realm. Neutral areas may have no playable court. Historical borders and relief are illustrative.']
     ])rows.push(f('div',{className:'sv20-help',children:[c('strong',{children:a}),c('p',{children:b})]},a));
     item('Back to menu',()=>show('more'));
    }
-   if(page==='alerts'){
+   if(page==='alerts'){item('Provinces and supply',()=>go('provinces'));
     for(const a of window.__SV_CHIPS__||[])item(a.label,()=>go(a.go));
     item('Briefing and missions',()=>go('world'));item('Letters and petitions',()=>legacy('pc-rail-inbox'));
     for(const a of (g.news||[]).slice(0,5))item(String(a),()=>legacy('sv6-chronicle-btn'),'Chronicle');
@@ -205,7 +217,7 @@ window.SVHud=(()=>{
     }
    }
    if(page==='layers'){
-    for(const [key,title,detail] of [['terrain','Terrain','Relief and frontiers'],['political','Political','Control and occupation'],['resources','Resources','Deposits and ports']])item(title,()=>{e.setMode(key);show('')},detail,e.mode===key);
+    for(const [key,title,detail] of [['terrain','Terrain','Relief and frontiers'],['political','Political','Control and occupation'],['provinces','Provincial loyalty','Tap a site · red below 25%, amber below 55%'],['resources','Resources','Deposits and ports']])item(title,()=>{e.setMode(key);show('')},detail,e.mode===key);
     item('3D globe',()=>{show('');e.setSpeed(0);SVAtlas.open()},'Rotate and tap to travel');
     item('Map names',()=>e.setMinimal(!e.minimal),e.minimal?'Realms only':'Cities and seas');
     item('World view',()=>{show('');e.api.current?.focus(0,12,Math.max(1.1,Math.min(size.W/360,(size.H-98)/157)))});

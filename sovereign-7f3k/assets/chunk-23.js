@@ -518,7 +518,7 @@
           return '<button type="button" class="sv11-tab' + (x[0] === currentTab ? " on" : "") +
             '" data-tab="' + x[0] + '">' + x[1] + "</button>";
         }).join("") + '</div><div id="sv11-body"></div>' +
-      '<p class="sv11-note">Build v22.1 · 1206 Mongol · 1526 Babur · 1800 Britain &amp; Napoleon · exploration fleets · industrial revolution · trench fronts · coalitions · difficulty · save code</p></div>';
+      '<p class="sv11-note">Build v19 · 1206 Mongol · 1526 Babur · 1800 Britain &amp; Napoleon · exploration fleets · industrial revolution · trench fronts · coalitions · difficulty · save code</p></div>';
     document.body.appendChild(modal);
     modal.addEventListener("click", function (e) {
       if (e.target === modal || e.target.hasAttribute("data-close")) closePanel();
@@ -826,8 +826,17 @@
     var g = JSON.parse(json);
     if (!g || !g.packId || !packs[g.packId] || !g.countryId || !byId(packs[g.packId], g.countryId))
       throw new Error("Save code names an unknown era or realm.");
-    return g;
+    if(!Number.isFinite(g.treasury)||!Number.isInteger(g.day)||g.day<0||!g.owners||!g.buildings||!Array.isArray(g.queue)||!Array.isArray(g.wars))throw new Error("Incomplete campaign data.");
+    return L3(g);
   }
+  Realm21.encode=encodeSave;
+  Realm21.decode=decodeSave;
+  Realm21.backup=function(g){
+    const file=new Blob([encodeSave(g)],{type:'text/plain;charset=utf-8'});
+    const a=document.createElement("a");a.href=URL.createObjectURL(file);
+    a.download="SOVEREIGN-"+g.packId+"-"+g.countryId+"-day-"+g.day+".txt";
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  };
   function renderSave(body, g, pack) {
     var me = meOf(g);
     body.innerHTML =
