@@ -229,8 +229,8 @@ window.SVEconomy = (() => {
   function mount() {
     if (typeof document === 'undefined' || !document.body || !document.body.append || document.getElementById('sv21-btn')) return;
     const btn = document.createElement('button');
-    btn.id = 'sv21-btn'; btn.textContent = '⚖ Economy v21';
-    btn.style.cssText = 'position:fixed;left:10px;bottom:86px;z-index:9998;background:#06332e;color:#ebcc8c;' +
+    btn.id = 'sv21-btn'; btn.textContent = '⚖ Economy'; btn.style.display='none';
+    btn.style.cssText = 'display:none;position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:60;background:#06332e;color:#ebcc8c;' +
       'border:2px solid #c9a227;border-radius:12px;padding:10px 14px;font:700 14px Georgia,serif;cursor:pointer';
     const panel = document.createElement('div');
     panel.id = 'sv21-panel';
@@ -295,6 +295,7 @@ window.SVEconomy = (() => {
       panel.querySelectorAll('[data-import]').forEach(b => b.onclick = () => { const r = trade(g, pack, b.dataset.import, 'import'); if (!r.ok) alert(r.why); render(); });
       panel.querySelectorAll('[data-invest]').forEach(b => b.onclick = () => { const r = investCity(g, pack, b.dataset.invest); if (!r.ok) alert(r.why); render(); });
     }
+    setInterval(()=>{btn.style.display=window.__SV_GAME__?'block':'none';if(!window.__SV_GAME__)panel.style.display='none';},400);
     btn.onclick = () => { panel.style.display = panel.style.display === 'none' ? 'block' : 'none'; render(); };
   }
   if (typeof document !== 'undefined') {

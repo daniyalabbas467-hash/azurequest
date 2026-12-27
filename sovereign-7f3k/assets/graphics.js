@@ -126,9 +126,9 @@ window.SVGraphics = (() => {
     if (typeof document === 'undefined' || !document.body || document.getElementById('sv22-btn')) return;
     const btn = document.createElement('button'); btn.id = 'sv22-btn';
     btn.textContent = '✦ Graphics';
-    btn.style.cssText = 'position:fixed;left:10px;bottom:118px;z-index:60;padding:9px 13px;border-radius:999px;background:#06332e;color:#ebcc8c;border:1px solid #c9a227;font:600 13px Georgia,serif;box-shadow:0 4px 14px rgba(0,0,0,.4)';
+    btn.style.cssText = 'display:none;position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 112px);z-index:60;padding:9px 13px;border-radius:999px;background:#06332e;color:#ebcc8c;border:1px solid #c9a227;font:600 13px Georgia,serif;box-shadow:0 4px 14px rgba(0,0,0,.4)';
     const panel = document.createElement('div'); panel.id = 'sv22-panel';
-    panel.style.cssText = 'position:fixed;inset:auto 10px 164px 10px;max-width:520px;margin:auto;z-index:61;display:none;background:#f7ecd2;color:#21302f;border:2px solid #c9a227;border-radius:16px;padding:16px;font-family:Georgia,serif;box-shadow:0 18px 50px rgba(0,0,0,.5)';
+    panel.style.cssText = 'position:fixed;inset:160px 10px auto 10px;max-width:520px;margin:auto;z-index:61;display:none;background:#f7ecd2;color:#21302f;border:2px solid #c9a227;border-radius:16px;padding:16px;font-family:Georgia,serif;box-shadow:0 18px 50px rgba(0,0,0,.5)';
     function render() {
       panel.innerHTML = '<h2 style="margin:0">✦ Graphics LEVEL</h2>' +
         '<p id="sv22-level">Graphics L' + level + ' · ' + NAMES[level] + (fps ? ' · ' + fps + ' fps' : '') + '</p>' +
@@ -138,6 +138,7 @@ window.SVGraphics = (() => {
       panel.querySelectorAll('[data-lvl]').forEach(b => b.onclick = () => { setLevel(+b.dataset.lvl); render(); });
       panel.querySelector('#sv22-close').onclick = () => panel.style.display = 'none';
     }
+    setInterval(()=>{btn.style.display=window.__SV_GAME__?'block':'none';if(!window.__SV_GAME__)panel.style.display='none';},400);
     btn.onclick = () => { panel.style.display = panel.style.display === 'none' ? 'block' : 'none'; render(); };
     document.body.append(btn, panel);
     window.addEventListener('keydown', e => { if (e.key >= '0' && e.key <= '9' && !e.metaKey && !e.ctrlKey) setLevel(+e.key); });
