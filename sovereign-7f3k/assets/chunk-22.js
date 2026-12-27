@@ -652,7 +652,7 @@
           return '<button type="button" class="sv10-tab' + (x[0] === currentTab ? " on" : "") +
             '" data-tab="' + x[0] + '">' + x[1] + "</button>";
         }).join("") + '</div><div id="sv10-body"></div>' +
-      '<p class="sv10-note">Build v23.1 · faith spread · assimilation · marriages &amp; claims · vassals · scenario editor · ambience</p></div>';
+      '<p class="sv10-note">Build v19 · faith spread · assimilation · marriages &amp; claims · vassals · scenario editor · ambience</p></div>';
     document.body.appendChild(modal);
     modal.addEventListener("click", function (e) {
       if (e.target === modal || e.target.hasAttribute("data-close")) closePanel();

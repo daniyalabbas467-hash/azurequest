@@ -486,7 +486,7 @@
       "<b>" + (empire ? "Call the volunteers" : "Recruitment drive") + "</b><small>Army +" +
       Math.max(3, Math.round(g.army * 0.06)) + ", −2 " + (empire ? "legitimacy" : "approval") +
       (musterReady ? "" : " · again in " + (30 - (g.day - sv8.musterDay)) + "d") + "</small></div>" +
-      '<p class="sv8-note">Build v23.1 · 1206 · 1526 · 1800 · coalitions · save code · 1x = 8s/day</p>' +
+      '<p class="sv8-note">Build v19 · 1206 · 1526 · 1800 · coalitions · save code · 1x = 8s/day</p>' +
       "</div>";
     modal.addEventListener("click", function (e) {
       if (e.target === modal || e.target.hasAttribute("data-close")) { closeAdvisor(); return; }
@@ -1040,7 +1040,7 @@
           return '<button type="button" class="sv9-tab' + (x[0] === currentTab ? " on" : "") +
             '" data-tab="' + x[0] + '">' + x[1] + "</button>";
         }).join("") + '</div><div id="sv9-body"></div>' +
-      '<p class="sv9-note">Build v23.1 · 1206 Mongol · 1526 Babur · 1800 Britain &amp; Napoleon</p></div>';
+      '<p class="sv9-note">Build v19 · 1206 Mongol · 1526 Babur · 1800 Britain &amp; Napoleon</p></div>';
     document.body.appendChild(modal);
     modal.addEventListener("click", function (e) {
       if (e.target === modal || e.target.hasAttribute("data-close")) closePanel();
