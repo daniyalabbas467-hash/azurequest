@@ -89,7 +89,7 @@ window.SVChart=(()=>{
    const {z,lon,lat}=cam,X=u=>W/2+(u-lon)*z,Y=v=>H/2-(v-lat)*z;
    const year=initial+Math.floor((state.elapsed||0)/365);
    const fog=year<1492,pol=state.mapMode==='political',resource=state.mapMode==='resources',player=state.playerId;
-   const key=[lon,lat,z,W,H,ratio,state.selectedId,player,state.mapMode,state.warEnemies.join(','),fog,state.minimal,state.inset,state.top,state.bottom,...data.map(r=>state.owners[r.id])].join('|');
+   const key=[window.SVGraphics?.getLevel()??0,lon,lat,z,W,H,ratio,state.selectedId,player,state.mapMode,state.warEnemies.join(','),fog,state.minimal,state.inset,state.top,state.bottom,...data.map(r=>state.owners[r.id])].join('|');
    const fit=(r)=>X(r.bbox[1])>=-2&&X(r.bbox[0])<=W+2&&Y(r.bbox[3])<=H+2&&Y(r.bbox[2])>=-2;
    const screen=g=>g.setTransform(ratio,0,0,ratio,0,0),geo=g=>g.setTransform(z*ratio,0,0,z*ratio,X(0)*ratio,Y(0)*ratio);
    ownerIndex=state.owners;lastCam={z,lon,lat,W,H};
@@ -128,6 +128,7 @@ window.SVChart=(()=>{
      g.fillStyle='#ddd0aa';
      for(const c of Rt().values())if(c.centroid[0]<-28||c.centroid[0]>110&&c.centroid[1]<-8)g.fill(vl(c.polys),'evenodd')
     }
+    try{window.SVGraphics?.decorate(g,X,Y,z,W,H,cam,year)}catch(e){}
     g.restore();screen(g);
     cachedHits=[];labels=[];
     const left=(state.inset||0)+7,top=state.free?6:50+(state.top||0),bottom=state.free?H-6:H-61-(state.bottom||0);
@@ -262,6 +263,7 @@ window.SVChart=(()=>{
     }
    }
    d.restore();
+   try{window.SVGraphics?.overlay(d,W,H,z,now,state,year)}catch(e){}
   }
   function hit(x,y){return cachedHits.find(([a,b,w,h])=>Math.abs(a-x)<=w&&Math.abs(b-y)<=h)?.[4]}
   return {draw,hit,countryAt,getLabels:()=>labels,dispose(){back=null;SVRelief.cancel()}};
