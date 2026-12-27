@@ -111,6 +111,16 @@ SVAtlas.open=function(){
   ink.fillStyle=id===game.countryId?'#f5b64c':nations.get(id)?.color||'#a7be94';ink.globalAlpha=id===game.countryId?.87:.51;ink.fill(path,'evenodd');ink.globalAlpha=.8;ink.stroke(path);
  }
  ink.restore();
+ ink.save();ink.setTransform(4,0,0,-4,720,360);
+ for(const trip of game.contracts||[]){
+  const start=y1(pack.id,trip.kind==='buy'?trip.partner:game.countryId),end=y1(pack.id,trip.kind==='buy'?game.countryId:trip.partner);
+  const dx=((end[1]-start[1]+540)%360)-180,t=1-trip.daysLeft/Math.max(1,trip.totalDays||trip.daysLeft);
+  for(const shift of [-360,0,360]){
+   const x=start[1]+shift;ink.beginPath();ink.moveTo(x,start[2]);ink.lineTo(x+dx,end[2]);ink.lineWidth=.39;ink.strokeStyle='#f9cf78';ink.stroke();
+   ink.beginPath();ink.arc(x+t*dx,start[2]+(end[2]-start[2])*t,1.1,0,Math.PI*2);ink.fillStyle='#fff0ac';ink.fill()
+  }
+ }
+ ink.restore();
  const unknown=pack.startYear+Math.floor(game.day/365)<1492;
  if(unknown){
   ink.save();ink.setTransform(4,0,0,4,720,360);ink.fillStyle='#ddd0aa';

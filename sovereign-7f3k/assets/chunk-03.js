@@ -15,6 +15,10 @@
     }
     if(action==="saveGame"){
       var now=new Date().toISOString();
+      var prior=saves[String(args.slot)],backupKey="sovereign-before-v21-"+args.slot;
+      if(prior&&typeof prior.state==="string"&&prior.state.startsWith("{")&&!prior.state.includes('"realm21"')&&!localStorage.getItem(backupKey)){
+        try{localStorage.setItem(backupKey,prior.state)}catch(e){throw Error("Back up your save and free storage before upgrading.")}
+      }
       saves[String(args.slot)]={state:args.state,updatedAt:now}; store(saves);
       return {ok:true,updatedAt:now};
     }

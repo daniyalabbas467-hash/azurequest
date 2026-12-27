@@ -88,8 +88,8 @@ window.SVChart=(()=>{
   function draw(d,cam,W,H,ratio,state,now,wake,instant=false){
    const {z,lon,lat}=cam,X=u=>W/2+(u-lon)*z,Y=v=>H/2-(v-lat)*z;
    const year=initial+Math.floor((state.elapsed||0)/365);
-   const fog=year<1492,pol=state.mapMode==='political',resource=state.mapMode==='resources',player=state.playerId;
-   const key=[window.SVGraphics?.getLevel()??0,lon,lat,z,W,H,ratio,state.selectedId,player,state.mapMode,state.warEnemies.join(','),fog,state.minimal,state.inset,state.top,state.bottom,...data.map(r=>state.owners[r.id])].join('|');
+   const districts=state.mapMode==='provinces',fog=year<1492,pol=state.mapMode==='political',resource=state.mapMode==='resources',player=state.playerId;
+   const key=[window.SVGraphics?.getLevel()??0,lon,lat,z,W,H,ratio,state.selectedId,player,state.mapMode,state.warEnemies.join(','),fog,state.cities?state.elapsed:0,state.minimal,state.inset,state.top,state.bottom,...data.map(r=>state.owners[r.id])].join('|');
    const fit=(r)=>X(r.bbox[1])>=-2&&X(r.bbox[0])<=W+2&&Y(r.bbox[3])<=H+2&&Y(r.bbox[2])>=-2;
    const screen=g=>g.setTransform(ratio,0,0,ratio,0,0),geo=g=>g.setTransform(z*ratio,0,0,z*ratio,X(0)*ratio,Y(0)*ratio);
    ownerIndex=state.owners;lastCam={z,lon,lat,W,H};
@@ -123,6 +123,13 @@ window.SVChart=(()=>{
      if(id!==player&&id!==state.selectedId&&!state.warEnemies.includes(id))continue;
      g.lineWidth=3.35/z;g.strokeStyle=state.warEnemies.includes(id)?'#7c2e1a':'#143938';g.stroke(boundary(r));
      g.lineWidth=1.5/z;g.strokeStyle=id===player?'#ffdc82':id===state.selectedId?'#fcf6db':'#ec9471';g.stroke(boundary(r))
+    }
+    if(districts&&state.cities){
+     for(const r of data.filter(fit)){
+      const t=state.cities[r.id];if(!t?.held)continue;
+      g.fillStyle=t.loyalty<25?'#bd433b':t.loyalty<55?'#d79140':'#2d9580';g.globalAlpha=.73;g.fill(r.path,'evenodd');
+      g.globalAlpha=1;g.lineWidth=1/z;g.strokeStyle='#fee9ba';g.stroke(r.path)
+     }
     }
     if(fog){
      g.fillStyle='#ddd0aa';
@@ -162,7 +169,14 @@ window.SVChart=(()=>{
     const places=[],usedNames=new Set(),localCaps=[];
     for(const p of caps){
      if(!leaders.has(p.id)||p.name==='Capital'||(fog&&(p.lon< -28||p.lon>110&&p.lat< -8)))continue;
-     const owner=countryAt(p.lon,p.lat)||p.id;
+     // A coastal capital can fall outside simplified coastlines. Prefer its own
+     // scenario province to a neighbouring polygon that happens to overlap.
+     if(!p.seat){
+      const homes=data.filter(a=>a.homeId===p.id);
+      const distance=a=>Math.hypot(Math.max(0,a.bbox[0]-p.lon,p.lon-a.bbox[1]),Math.max(0,a.bbox[2]-p.lat,p.lat-a.bbox[3]));
+      p.seat=(homes.find(a=>u9(p.lon,p.lat,a.polys))||homes.sort((a,b)=>distance(a)-distance(b))[0])?.id;
+     }
+     const owner=state.owners[p.seat]||p.id;
      const me=owner===player,high=me||owner===state.selectedId;
      if(!high&&z<(old?10:13))continue;
      if(!inside(X(p.lon),Y(p.lat),6,7))continue;
@@ -177,6 +191,27 @@ window.SVChart=(()=>{
      places.push({...p,x,y,sz,city});usedNames.add(p.name.toLowerCase());
     }
     for(const p of localCaps)if(p.high||!state.minimal&&p.main&&z>=20)place(p);
+    if(state.cities&&z>=9&&!state.minimal){
+     for(const r of data.filter(fit)){
+      const city=state.cities[r.id];if(!city?.held||!districts&&!city.work&&!city.levels.some(Boolean))continue;
+      const loc=r.anchor||SVAtlas.anchor(r.polys);if(!loc)continue;
+      for(const [dx,dy] of [[0,0],[-29,0],[29,0],[0,29],[0,-29],[-29,23],[29,23]]){
+       const x=X(loc.lon)+dx,y=Y(loc.lat)+dy;
+       if(!reserve(x,y,12,11))continue;
+       g.save();g.translate(x,y);g.fillStyle='#122f35';g.fillRect(-10,-8,20,17);
+       g.strokeStyle='#ffdb89';g.lineWidth=1;g.strokeRect(-10,-8,20,17);
+       g.fillStyle='#efca78';
+       if(city.work){
+        g.beginPath();g.moveTo(-7,4);g.lineTo(-4,-5);g.lineTo(-1,4);g.moveTo(-7,-5);g.lineTo(7,-5);g.lineTo(7,-1);g.stroke();g.fillRect(4,-1,5,4);
+       }else if(year<1800){
+        g.fillRect(-7,-1,14,6);g.fillRect(-6,-5,2,5);g.fillRect(4,-5,2,5);
+        g.beginPath();g.arc(0,-1,3,Math.PI,2*Math.PI);g.fill();
+        g.fillStyle='#102733';g.fillRect(-1,1,2,4)
+       }else for(let i=0;i<3;i++)g.fillRect(-7+i*5,4-(4+city.levels[i]*2),4,4+city.levels[i]*2);
+       if(city.work){g.fillStyle='#80ebc3';g.fillRect(-9,6,18*(1-city.work.left/city.work.total),2)}g.restore();cachedHits.push([x,y,12,12,'@district/'+r.id]);break
+      }
+     }
+    }
     const realmCount=W<500?12:25;
     const titleCity=p=>{
       const size=p.high?13:p.city?11.5:12,txt=p.name;
@@ -213,7 +248,7 @@ window.SVChart=(()=>{
        const caption=resources[title];if(caption&&z>=7)name(caption,x,y,11,'city',{spots:[[0,17],[0,-17]]});
       }
      }
-     if(z>=17&&!resource){
+     if(z>=17&&!resource&&!districts){
       for(let [text,lon,lat] of year<1900?cities:modern){
        if(!inside(X(lon),Y(lat),4,4)||usedNames.has(text.toLowerCase())||localCaps.some(c=>Math.hypot(c.lon-lon,c.lat-lat)<.16))continue;
        if(text==='Adrianople'&&year>=1365)text='Edirne';
@@ -228,6 +263,12 @@ window.SVChart=(()=>{
       if(!p.named&&z>=7)titleCity(p);
     }
     if(!state.minimal){
+     if((z>=26&&resource)||(z>=9&&districts))for(const r of data.filter(fit)){
+      if(!state.cities?.[r.id]?.held)continue;
+      const loc=r.anchor||SVAtlas.anchor(r.polys);if(!loc)continue;
+      const region=nations.get(r.homeId)?.regions.find(a=>a.id===r.id);
+      if(region)name(region.name.split(' — ')[0]+(districts?' · '+Math.round(state.cities[r.id].loyalty)+'%':''),X(loc.lon),Y(loc.lat),11,'city',{id:'@district/'+r.id,spots:[[0,17],[0,-20],[0,33]]})
+     }
      if(z<2.85){
       for(const [title,u,v] of [['ASIA',93,48],['AFRICA',17,8],['EUROPE',15,55]])name(title,X(u),Y(v),11,'zone')
      }
@@ -256,9 +297,22 @@ window.SVChart=(()=>{
     if(length<20||Math.max(x,u)<0||Math.min(x,u)>W)continue;
     const mid=(x+u)/2,top=(y+v)/2-Math.min(90,length*.17),war=a.kind==='war';
     d.lineWidth=1.6;d.strokeStyle=war?'#983a2dca':'#593f23c4';d.setLineDash([4,5]);d.beginPath();d.moveTo(x,y);d.quadraticCurveTo(mid,top,u,v);d.stroke();d.setLineDash([]);
-    const t=calm()?.55:((now/14000+(a.from[0]+a.to[0]+360)*.01)%1),cx=x+(u-x)*t,cy=y*(1-t)**2+2*top*t*(1-t)+v*t*t;
+    const t=a.shipment!=null?bound(a.shipment,.02,.99):calm()?.55:((now/14000+(a.from[0]+a.to[0]+360)*.01)%1),cx=x+(u-x)*t,cy=y*(1-t)**2+2*top*t*(1-t)+v*t*t;
     if(!labels.some(l=>Math.abs(l.x-cx)<l.w/2+10&&Math.abs(l.y-cy)<16)){
      d.save();d.translate(cx,cy);d.rotate(Math.atan2(2*((1-t)*(top-y)+t*(v-top)),u-x));
+     if(a.shipment!=null&&!war){
+      if(year<1800){
+       d.fillStyle='#fee9b0';d.strokeStyle='#543421';d.lineWidth=1;
+       d.beginPath();d.moveTo(-7,2);d.lineTo(-6,-3);d.lineTo(-2,-5);d.lineTo(3,-3);d.lineTo(4,2);d.closePath();d.fill();d.stroke();
+       for(const axle of [-4,2]){d.beginPath();d.arc(axle,3,2,0,ta);d.fillStyle='#8d6039';d.fill();d.stroke()}
+       d.beginPath();d.moveTo(3,0);d.lineTo(8,0);d.lineTo(10,-4);d.lineTo(12,-3);d.stroke();d.restore();continue
+      }
+      d.fillStyle='#ffe3a2';d.strokeStyle='#423427';d.lineWidth=1.2;
+      d.fillRect(-6,-4,10,7);d.strokeRect(-6,-4,10,7);
+      d.fillRect(4,-2,4,5);d.strokeRect(4,-2,4,5);
+      for(const axle of [-4,5]){d.beginPath();d.arc(axle,4,1.8,0,ta);d.fillStyle='#36241a';d.fill()}
+      d.restore();continue
+     }
      d.beginPath();d.moveTo(7,0);d.lineTo(-5,-4);d.lineTo(-3,0);d.lineTo(-5,4);d.closePath();d.fillStyle=war?'#a13929':'#ffdf83';d.fill();d.lineWidth=1.2;d.strokeStyle='#51391c';d.stroke();d.restore()
     }
    }
