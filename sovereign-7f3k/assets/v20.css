@@ -1,0 +1,27 @@
+/* All campaign tools now have a single mount. Their legacy handlers are
+   still reachable from the realm menu even on a short landscape screen. */
+html body #sv6-tools,html body #pc-rail,html body .v20-legacy {display:none!important}
+.sv20-session {position:relative!important;width:100%;height:100vh;height:100dvh!important;isolation:isolate;background:#214f63!important}
+#sv20-shell {position:absolute;box-sizing:border-box;inset:0;pointer-events:none;z-index:22;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#sv20-shell>canvas {display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sv20-shell button.sv20-tap {position:absolute!important;display:block!important;min-height:0!important;min-width:0!important;margin:0!important;max-width:none!important;padding:0!important;pointer-events:auto;border:none!important;box-shadow:none!important;cursor:pointer;background:transparent!important;border-radius:7px!important;touch-action:manipulation;transform:none!important;-webkit-tap-highlight-color:transparent}
+#sv20-shell button.sv20-tap:active {background:#fceea533!important}
+#sv20-shell button:focus-visible {outline:2px solid #ffdc8a;outline-offset:-3px}
+@media (hover:hover){#sv20-shell button.sv20-tap:hover{background:#f6e5b318!important}}
+#sv20-shell .sv20-overlay {position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:stretch;background:#04141f72;pointer-events:auto;padding:calc(7px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left))}
+#sv20-shell .sv20-sheet {display:flex;flex-direction:column;gap:8px;width:min(100%,390px);background:#0f252e;color:#fff3d8;border:1px solid #be9e60;box-shadow:0 5px 25px #0005;border-radius:14px;outline:none;padding:9px 12px;overflow:hidden;font:500 14px/1.38 -apple-system,system-ui,sans-serif}
+#sv20-shell .sv20-heading {display:flex;align-items:center;justify-content:space-between;gap:6px;padding-left:6px}
+#sv20-shell .sv20-heading h2 {font:bold 20px Georgia,serif;color:#f2d395}
+#sv20-shell .sv20-heading button {font-size:25px;width:42px;height:42px;border-radius:10px;border:1px solid #e3cb8b4d;color:#ffe8b6}
+#sv20-shell input {border:1px solid #66918a;border-radius:8px;background:#081c23;color:#fff;font-size:16px;line-height:22px;padding:9px;width:100%;user-select:text!important;-webkit-user-select:text!important}
+#sv20-shell .sv20-list {display:flex;flex-direction:column;gap:5px;min-height:0;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 1px 6px}
+#sv20-shell .sv20-row {display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;flex:none;background:#1a3640;border:1px solid #38515a;border-radius:8px;color:#ffefd4;padding:10px;text-align:left;cursor:pointer;font:600 14px/1.38 -apple-system,system-ui,sans-serif;touch-action:pan-y}
+#sv20-shell .sv20-row small {color:#c2d6d4;text-align:right;font-size:12px;max-width:58%}
+#sv20-shell .sv20-row.chosen,#sv20-shell .sv20-row:active {border-color:#efc374;background:#20584f}
+html body .sv20-session>section.game-panel {position:absolute!important;inset:calc(env(safe-area-inset-top) + 7px) calc(env(safe-area-inset-right) + 9px) calc(env(safe-area-inset-bottom) + 7px) calc(env(safe-area-inset-left) + 9px)!important;margin:0 auto!important;transform:none!important;max-width:860px!important;width:auto!important;max-height:none!important;height:auto!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;z-index:33!important}
+html body .sv20-session>section.game-panel .panel-body {flex:1;min-height:0!important;max-height:none!important;overflow:auto!important;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+html body .sv20-session>section.game-panel .panel-head {flex-shrink:0}
+@media (prefers-reduced-motion:no-preference){#sv20-shell .sv20-sheet{animation:sv20-enter .18s ease-out both}}
+@keyframes sv20-enter{from{opacity:.3;transform:translateX(15px)}to{opacity:1;transform:none}}
+
+#sv20-shell .sv20-help {padding:7px;color:#dce4de;line-height:1.48} #sv20-shell .sv20-help strong {color:#efcd86}

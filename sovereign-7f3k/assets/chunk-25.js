@@ -167,7 +167,7 @@
   try { balance(); } catch (e) {}
 
   window.__SOVEREIGN_PASSC18__ = {
-    stamp: "v19",
+    stamp: "v20",
     oneCanvas: true,
     labelCap: 25,
     overlaysDeleted: ["sv13", "sv14", "sv15", "sv16", "sv17"],

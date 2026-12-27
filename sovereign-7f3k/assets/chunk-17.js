@@ -1297,7 +1297,7 @@
       councilBtn.setAttribute("aria-label", councilBtn.title);
     }
     /* ONE slim left rail: merge War Room/Council/Inbox/Ambient into the game rail */
-    var host = document.querySelector('button[aria-label="Missions"]');
+    var host = null;
     if (host && host.parentElement) {
       ["pc-rail-war", "pc-rail-council", "pc-rail-inbox", "pc-rail-sound"].forEach(function (id) {
         var b = rail.querySelector("#" + id) || document.getElementById(id);

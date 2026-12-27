@@ -705,7 +705,7 @@
   function regionCentre(pack, rid) {
     try {
       if (window.hl) {
-        var polys = window.SVAtlas.geometry(pack,rid);
+        var polys = window.SVFrontiers.geometry(pack,rid);
         if (polys && polys.length) {
           var pts = (polys[0].outer || polys[0]), sx = 0, sy = 0, n = 0;
           for (var i = 0; i < pts.length; i += Math.max(1, Math.floor(pts.length / 60))) { sx += pts[i][0]; sy += pts[i][1]; n++; }
@@ -976,8 +976,8 @@
       !document.querySelector(".game-panel, .pc-overlay") &&
       !document.querySelector("button[aria-label='Loading — tap to continue']");
     tools.style.display = inGame ? "flex" : "none";
-    if (inGame && !document.hidden) { try { drawMini(); } catch (e) {} }
-    try { maybeOnboard(); } catch (e) {}
+    // Map search and world view share the main renderer.
+    // Tutorial is available on request through More.
     try { politicsTick(); } catch (e) {}
   }, 900);
   /* migrate the live campaign once the bridge is up */

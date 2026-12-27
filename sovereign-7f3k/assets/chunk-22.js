@@ -1245,7 +1245,7 @@
     var out = null;
     try {
       if (window.hl) {
-        var polys = window.SVAtlas.geometry(pack,rid);
+        var polys = window.SVFrontiers.geometry(pack,rid);
         if (polys && polys.length) {
           var pts = polys[0].outer || polys[0], sx = 0, sy = 0, n = 0;
           var step = Math.max(1, Math.floor(pts.length / 48));
