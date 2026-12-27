@@ -1,5 +1,5 @@
-// SOVEREIGN 19 • atlas and scenario consistency
-window.SVAtlas=(()=>{
+// SOVEREIGN 20 • atlas and scenario consistency
+window.SVAtlas=(()=>{const Math=window.Math;
  
  function prepare(){
   const capitals={'Myanmar':['Naypyidaw',96.115,19.747],'Slovakia':['Bratislava',17.11,48.15],'Republic of Finland':['Helsinki',24.94,60.17],'Kingdom of Sweden':['Stockholm',18.07,59.33]};
@@ -102,18 +102,24 @@ SVAtlas.open=function(){
  map.width=1440;map.height=720;
  const ink=map.getContext('2d',{willReadFrequently:true});
  ink.fillStyle='#236280';ink.fillRect(0,0,1440,720);
- const tex=yl(pack.mode==='empire');
- if(tex)ink.drawImage(tex,0,0,1440,720);
- ink.setTransform(4,0,0,4,720,360);
- if(!tex){ink.fillStyle='#afbd92';for(const c of Rt().values())ink.fill(vl(c.polys),'evenodd')}
+ SVRelief.paint(ink,{lon:0,lat:0,z:4},1440,720,1,null,true);
+ ink.save();ink.setTransform(4,0,0,4,720,360);SVRelief.clip(ink);
  const nations=new Map(pack.countries.map(c=>[c.id,c])),points=[];
  ink.lineWidth=.22;ink.strokeStyle='#f8ecc6';
  for(const c of pack.countries)for(const r of c.regions){
-  const id=game.owners[r.id]||c.id,polys=SVAtlas.geometry(pack,r.id),path=vl(polys);
+  const id=game.owners[r.id]||c.id,polys=SVFrontiers.geometry(pack,r.id),path=vl(polys);
   ink.fillStyle=id===game.countryId?'#f5b64c':nations.get(id)?.color||'#a7be94';ink.globalAlpha=id===game.countryId?.87:.51;ink.fill(path,'evenodd');ink.globalAlpha=.8;ink.stroke(path);
+ }
+ ink.restore();
+ const unknown=pack.startYear+Math.floor(game.day/365)<1492;
+ if(unknown){
+  ink.save();ink.setTransform(4,0,0,4,720,360);ink.fillStyle='#ddd0aa';
+  for(const c of Rt().values())if(c.centroid[0]<-28||c.centroid[0]>110&&c.centroid[1]<-8)ink.fill(vl(c.polys),'evenodd');
+  ink.restore();
  }
  for(const c of pack.countries){
   const [name,lon,lat]=y1(pack.id,c.id);
+  if(unknown&&(lon< -28||lon>110&&lat< -8))continue;
   if((lon||lat)&&c.regions.some(r=>game.owners[r.id]===c.id))points.push({name,lon,lat,me:c.id===game.countryId,size:c.gdp});
  }
  points.sort((a,b)=>Number(b.me)-Number(a.me)||b.size-a.size);
